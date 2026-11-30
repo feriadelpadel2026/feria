@@ -17,11 +17,12 @@
       if (k === 'withFailureHandler') return function (h) { return mk(ok, h); };
       return function () {
         var args = Array.prototype.slice.call(arguments);
+        var seguro = ['registrar', 'canjear', 'ajustarStock', 'sorteoFinal', 'cambiarPassword', 'login'].indexOf(k) < 0;
         var intento = function (n) {
           fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: k, args: args }), credentials: 'omit' })
             .then(function (r) { return r.json(); })
             .then(function (o) { if (o.ok) { ok && ok(o.r); } else { ko && ko(new Error(o.e)); } })
-            .catch(function () { if (n > 0 && k !== 'registrar') setTimeout(function () { intento(n - 1); }, 800); else ko && ko(new Error('Sin conexión. Revisa tu internet e inténtalo de nuevo.')); });
+            .catch(function () { if (n > 0 && seguro) setTimeout(function () { intento(n - 1); }, 800); else ko && ko(new Error('Sin conexión. Revisa tu internet e inténtalo de nuevo.')); });
         };
         intento(2);
       };
@@ -193,6 +194,7 @@ body.jugador{background:var(--court);color:#fff;min-height:100vh}
 .mprem li.f{padding-left:4px}
 .mprem img{width:34px;height:34px;object-fit:contain}
 .mprem em{font-style:normal;color:var(--ball);font-weight:800}
+.mprem li.pend{background:none;border:1px dashed rgba(255,255,255,.3);color:rgba(255,255,255,.75);font-style:italic}
 .btn.lockd{opacity:.7;cursor:not-allowed;font-size:20px}
 .foot{margin-top:auto;padding-top:24px;font-size:10px;line-height:1.4;color:rgba(255,255,255,.45);text-align:center}
 
@@ -281,8 +283,9 @@ body.pantalla{background:var(--court);color:#fff;min-height:100vh;margin:0}
 <script>
   (function () {
     var q = new URLSearchParams(location.search), a = document.getElementById('app');
-    a.dataset.marca = (q.get('marca') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
-    a.dataset.promo = (q.get('p') === 'promo' || !a.dataset.marca) ? '1' : '';
+    var m = (q.get('marca') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    a.dataset.marca = m;
+    a.dataset.promo = (q.get('p') === 'promo' || !m) ? '1' : '';
   })();
 </script>
   <header class="top">
@@ -391,6 +394,8 @@ body.pantalla{background:var(--court);color:#fff;min-height:100vh;margin:0}
   const app = $('#app');
   const marcaId = app.dataset.marca;
   const promo = app.dataset.promo === '1';
+  // Marcas con premios confirmados (respaldo si el servidor no lo indica)
+  const CONF = ['starvie'];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cv = $('#wheel'), cx = cv.getContext('2d');
   let ev = null, segs = [], ang = 0, raf = 0;
@@ -486,8 +491,9 @@ body.pantalla{background:var(--court);color:#fff;min-height:100vh;margin:0}
       txt($('#brandTag'), d.marca.nombre);
       txt($('#hub'), d.marca.nombre);
     }
-    txt($('#fPremios'), d.premios.length ? listar(d.premios) : 'los últimos regalos de la marca');
-    grid(d);
+    const conf = typeof d.confirmada === 'boolean' ? d.confirmada : CONF.indexOf(d.marca.id) >= 0;
+    txt($('#fPremios'), conf && d.premios.length ? listar(d.premios) : 'premios por confirmar');
+    if (conf) grid(d); else $('#pGrid').hidden = true;
     buildSegs(d.ruleta || d.premios.map(n => ({ n: n, agotado: false })));
     draw();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
@@ -504,6 +510,7 @@ body.pantalla{background:var(--court);color:#fff;min-height:100vh;margin:0}
     $('#lockWrap').prepend(document.querySelector('.wheelWrap'));
     const hub = $('#hub'); hub.textContent = '';
     if (d.liga) { const im = new Image(); im.src = d.liga; im.alt = ''; hub.appendChild(im); }
+    (d.promo || []).forEach(m => { if (typeof m.pendiente !== 'boolean' && CONF.indexOf(m.id) < 0) m.premios = []; });
     const muestra = [];
     (d.promo || []).forEach(m => m.premios.forEach(p => { if (muestra.indexOf(p.n) < 0 && muestra.length < 5) muestra.push(p.n); }));
     buildSegs((muestra.length ? muestra : ['Pala', 'Camiseta', 'Gorra', 'Grip']).map(n => ({ n: n, agotado: false })));
@@ -540,7 +547,7 @@ body.pantalla{background:var(--court);color:#fff;min-height:100vh;margin:0}
         li.appendChild(el('em', '', '×' + p.stock));
         ul.appendChild(li);
       });
-      if (!m.premios.length) ul.appendChild(el('li', '', 'Premios por anunciar'));
+      if (!m.premios.length) ul.appendChild(el('li', 'pend', 'Premios por confirmar'));
       c.appendChild(ul);
       box.appendChild(c);
     });
