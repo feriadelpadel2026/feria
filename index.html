@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Feria del Padel 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#13234a">
+<meta property="og:title" content="Feria del Padel 2026">
+<meta property="og:description" content="Sábado 12 de diciembre · Volea Escazú. Gira la ruleta en cada stand y gana premios de las mejores marcas.">
+<script>
+// Puente: la página vive fuera de Google y habla con Apps Script por su API JSON.
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbwkk3zo0yavWLoektsBCOvCFVWp6XISPHTYYReiTYn5uhiq8i1CI4m5vRBt3vf3Krx-RQ/exec';
+  function mk(ok, ko) {
+    return new Proxy({}, { get: function (_, k) {
+      if (k === 'withSuccessHandler') return function (h) { return mk(h, ko); };
+      if (k === 'withFailureHandler') return function (h) { return mk(ok, h); };
+      return function () {
+        var args = Array.prototype.slice.call(arguments);
+        var intento = function (n) {
+          fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: k, args: args }), credentials: 'omit' })
+            .then(function (r) { return r.json(); })
+            .then(function (o) { if (o.ok) { ok && ok(o.r); } else { ko && ko(new Error(o.e)); } })
+            .catch(function () { if (n > 0 && k !== 'registrar') setTimeout(function () { intento(n - 1); }, 800); else ko && ko(new Error('Sin conexión. Revisa tu internet e inténtalo de nuevo.')); });
+        };
+        intento(2);
+      };
+    } });
+  }
+  window.google = { script: { run: mk() } };
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: deportivo y limpio, como la señalética de un torneo de padel.
+   IDEA: la pista azul con sus líneas blancas; cada stand pinta la ruleta con el color de su marca.
+   PICTURE: la ruleta grande en el móvil; en el panel, el QR y los números del stand.
+   COLOUR & TYPE: azul pista, blanco línea, amarillo pelota; Barlow Condensed + Barlow.
+   LAYOUT: una columna en el móvil; panel en tarjetas que se apilan bajo 760px. */
+:root{--court:#0b2e52;--court2:#0f3d6b;--line:rgba(255,255,255,.13);--ball:#dff23d;--ink:#0f1b2a;--mute:#5b6b7d;
+  --soft:#eef2f6;--edge:#dfe6ee;--brand:#0f3d6b;--brandInk:#fff;--ok:#0a7d43;--bad:#c62828}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font:16px/1.5 Barlow,system-ui,-apple-system,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,select{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:0;border-radius:12px;
+  font-weight:600;cursor:pointer;background:var(--court);color:#fff;text-decoration:none;white-space:nowrap}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:wait}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:600;font-size:15px}
+.field input,.inp{min-height:50px;padding:0 14px;border:1.5px solid #c9d3de;border-radius:12px;background:#fff;color:var(--ink);font-size:16px;width:100%}
+.err{color:var(--bad);font-weight:600;font-size:15px;min-height:1.4em;margin:4px 0 10px}
+.screen{display:none}.screen.on{display:block;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}}
+.spinner{width:42px;height:42px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:var(--ball);animation:sp 1s linear infinite;margin:40px auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------- jugador ---------- */
+body.jugador{background:var(--court);color:#fff;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:18px 18px 14px}
+.jugador .wrap{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.ev b{display:block;font-family:"Barlow Condensed";font-size:21px;font-weight:700;line-height:1.1}
+.ev small{color:rgba(255,255,255,.72);font-size:14px}
+.tag{background:var(--brand);color:var(--brandInk);border-radius:999px;padding:8px 14px;font-family:"Barlow Condensed";font-weight:700;font-size:19px;
+  box-shadow:0 0 0 3px rgba(255,255,255,.9);white-space:nowrap}
+.tag:empty{display:none}
+.tag.logo{background:#fff;padding:6px 14px;display:flex;align-items:center}
+.tag.logo img{display:block;height:30px;width:auto}
+.hub img{display:block;width:72%;height:auto}
+.title{font-size:clamp(38px,11vw,52px);font-weight:800;margin-bottom:10px}
+.lead{color:rgba(255,255,255,.85);font-size:17px;margin-bottom:20px}
+.card{background:#fff;color:var(--ink);border-radius:18px;padding:20px;box-shadow:0 22px 50px rgba(0,0,0,.28)}
+.yo{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:15px}
+.yo button{background:none;border:0;color:var(--court2);font-weight:700;text-decoration:underline;cursor:pointer;min-height:36px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0}
+.chip span{display:inline-flex;min-height:44px;align-items:center;padding:0 15px;border-radius:999px;border:1.5px solid #c9d3de;font-weight:600;font-size:15px;cursor:pointer}
+.chip input:checked+span{background:var(--court);color:#fff;border-color:var(--court)}
+.chip input:focus-visible+span{outline:3px solid var(--ball);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:16px 0 4px;line-height:1.4}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--court);margin:0}
+.cta{width:100%;min-height:58px;background:var(--ball);color:var(--court);font-family:"Barlow Condensed";font-size:24px;font-weight:800;border-radius:14px}
+.fine{font-size:13px;color:var(--mute);margin-top:12px;text-align:center}
+.wheelWrap{position:relative;width:min(86vw,420px);aspect-ratio:1;margin:30px auto 18px}
+.wheelWrap canvas{width:100%;height:100%;display:block;border-radius:50%;
+  box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.pointer{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;
+  border-right:19px solid transparent;border-top:40px solid #eef0f6;filter:drop-shadow(0 0 1px #9aa3b5) drop-shadow(0 4px 3px rgba(0,0,0,.45));z-index:2}
+.hub{position:absolute;inset:0;margin:auto;width:22%;height:22%;border-radius:50%;background:#fff;display:grid;place-items:center;
+  box-shadow:0 0 0 3px var(--brand),0 0 0 9px #1b1d22,0 0 0 11px #e9ecf2,0 6px 14px rgba(0,0,0,.35);color:var(--court);font-family:"Barlow Condensed";font-weight:800;font-size:clamp(14px,4vw,20px);text-align:center;line-height:1}
+.bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.bgShade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(11,46,82,.55),rgba(11,46,82,.8))}
+.bgv[hidden],.bgShade[hidden]{display:none}
+.jugador .wrap{position:relative;z-index:2}
+.wel{text-align:center;min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+.ligaLogo{width:min(64vw,260px);margin:0 auto 34px;display:grid;place-items:center}
+.ligaLogo span{color:#fff;font-family:"Barlow Condensed";font-weight:800;font-size:19px;line-height:1.05}
+.ligaLogo img{width:100%;height:auto;display:block}
+.welKick{font-family:Montserrat,"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--ball);margin:0}
+.welTitle{font-family:Montserrat,"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(36px,10.5vw,52px);line-height:1.02;letter-spacing:-.01em;margin:4px 0 40px}
+.welInfo{color:rgba(255,255,255,.7);font-size:15px;margin:0 0 40px}
+.welStand{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:22px;color:rgba(255,255,255,.8);font-size:15px}
+.welBrand{background:#fff;border-radius:999px;padding:8px 20px;min-height:46px;display:flex;align-items:center;color:var(--court);font-family:"Barlow Condensed";font-weight:800;font-size:22px}
+.welBrand img{display:block;height:32px;width:auto}
+.pasos{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pasos li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pasos b{width:32px;height:32px;border-radius:50%;background:var(--ball);color:var(--court);display:grid;place-items:center;font-family:"Barlow Condensed";font-size:19px}
+.pasos span{font-family:"Barlow Condensed";font-weight:700;font-size:16px;line-height:1.1}
+.welNota{color:rgba(255,255,255,.8);font-size:14px;margin:0 0 20px}
+.welNota b{color:#fff}
+.agTitle{font-family:Montserrat,"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(30px,8.5vw,40px);line-height:1.05;margin:6px 0 22px}
+.crono{list-style:none;padding:0;margin:0 0 26px;position:relative}
+.crono:before{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:2px;background:rgba(255,255,255,.18)}
+.crono li{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:20px}
+.crono li:last-child{padding-bottom:0}
+.crono li>b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--ball);color:var(--court);display:grid;place-items:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:16px;position:relative;z-index:1}
+.crono li>div{flex:1;min-width:0;padding-top:4px}
+.crono h3{font-family:Montserrat,"Barlow Condensed",sans-serif;font-weight:800;font-size:18px;line-height:1.2;margin:0 0 2px}
+.crono p{color:rgba(255,255,255,.72);font-size:14px;margin:0}
+.mapa{margin:14px 0 0 -50px;display:grid;grid-template-columns:1fr 1fr .72fr 1fr;gap:6px;align-items:stretch}
+.pCol{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}
+.pTit{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12px;text-align:center;color:rgba(255,255,255,.85);min-height:15px}
+.pCancha{position:relative;aspect-ratio:1/2;background:#1f5aa6;border:2px solid #0a2547;border-radius:6px;display:flex;flex-direction:column;justify-content:space-between;padding:5px 3px;overflow:hidden}
+.pCancha:before{content:"";position:absolute;left:0;right:0;top:30%;bottom:30%;border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
+.pCancha:after{content:"";position:absolute;left:50%;top:30%;bottom:30%;border-left:1px solid rgba(255,255,255,.35)}
+.pRed{position:absolute;left:-2px;right:-2px;top:50%;height:2px;background:#fff;z-index:1}
+.exhib .pCancha{background:#c9a227}
+.pCentro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2;padding:0 4px}
+.pCentro b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:13px;line-height:1.05;color:#0b2e52;background:rgba(201,162,39,.92);padding:2px 0}
+.pCentro small{font-size:10px;font-weight:600;color:#0b2e52;line-height:1.1;margin-top:3px;background:rgba(201,162,39,.92)}
+.pFila{display:flex;flex-wrap:wrap;gap:3px;position:relative;z-index:2}
+.pEsc{background:#0b2e52;border:2px solid var(--ball);border-radius:6px;padding:14px 3px 7px;text-align:center;position:relative;display:flex;flex-direction:column;gap:2px}
+.pEsc b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:11px;color:var(--ball);line-height:1}
+.pEsc small{font-size:8.5px;line-height:1.15;color:#fff}
+.pPant{position:absolute;top:-1px;left:-2px;right:-2px;background:#000;color:#fff;font-size:7.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px 4px 0 0;padding:1px 0}
+.pSillas{flex:1;min-height:80px;background-image:radial-gradient(circle,rgba(255,255,255,.35) 1.6px,transparent 1.8px);background-size:7px 7px;border-radius:4px;margin-top:4px}
+.stand{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:11px;padding:3px 2px;border-radius:4px;border:1.5px solid rgba(255,255,255,.9);line-height:1.05;text-align:center;flex:1 1 100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stand.aqui{outline:3px solid var(--ball);outline-offset:1px;position:relative}
+.aquiTxt{display:block;margin:10px 0 0 -50px;font-size:14px;color:rgba(255,255,255,.85)}
+.aquiTxt i{display:inline-block;vertical-align:-1px;margin-right:9px;width:12px;height:12px;border-radius:3px;outline:3px solid var(--ball);outline-offset:1px;background:transparent;flex:none}
+.aquiTxt[hidden]{display:none}
+.spinTxt{text-align:center;font-family:"Barlow Condensed";font-size:26px;font-weight:700}
+.res{text-align:center;padding:10px 0 4px}
+.pgrid{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 18px;padding:0}
+.pgrid li{flex:0 0 calc((100% - 20px) / 3);max-width:180px;background:none;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pgrid img{height:86px;width:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.pgrid li.sin{justify-content:center;min-height:118px}
+.pgrid span{font-family:"Barlow Condensed";font-weight:700;font-size:17px;color:#fff;text-align:center;line-height:1.1}
+.rimg{display:block;margin:0 auto 18px;width:min(240px,60vw);height:min(240px,60vw);object-fit:contain;background:#fff;border-radius:22px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.kick{color:rgba(255,255,255,.8);font-size:17px;margin-bottom:8px}
+.res h1{font-size:clamp(40px,12vw,56px);font-weight:800;margin-bottom:16px}
+.code{display:inline-block;font-family:"Barlow Condensed";font-weight:800;font-size:46px;letter-spacing:.05em;background:#fff;color:var(--court);
+  border-radius:16px;padding:8px 22px;border:3px dashed var(--brand);margin-bottom:14px}
+.res p.t{color:rgba(255,255,255,.86);font-size:17px;max-width:420px;margin:0 auto}
+.pass{margin-top:26px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pass h2{font-size:26px;margin-bottom:6px}
+.pass p{color:rgba(255,255,255,.82);font-size:15px}
+.stamps{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+.stamps li{text-align:center;font-size:13px;font-weight:600;color:rgba(255,255,255,.6)}
+.stamps i{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 6px;border-radius:50%;border:2px dashed rgba(255,255,255,.35);font-style:normal;
+  font-family:"Barlow Condensed";font-weight:800;font-size:22px}
+.stamps li.ok{color:#fff}
+.stamps li.ok i{background:var(--c);border:3px solid #fff;color:#fff}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 6px}
+.cd div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 4px 8px;text-align:center}
+.cd b{display:block;font-family:Montserrat,sans-serif;font-weight:800;font-size:28px;line-height:1.1;color:var(--ball)}
+.cd small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.lockWrap{position:relative;margin:0 0 30px}
+.lockWrap .wheelWrap{margin-bottom:0}
+.lockWrap .hub{background:#13234a}
+.lockBadge{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);z-index:3;background:var(--ball);color:var(--court);font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.comoP{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:1fr;gap:8px}
+.comoP li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;font-size:15px;font-weight:600}
+.comoP b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ball);color:var(--court);display:grid;place-items:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:14px}
+.pTitle{font-family:Montserrat,"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;margin:0 0 12px}
+.mcard{background:rgba(255,255,255,.06);border-left:4px solid var(--mc,#fff);border-radius:14px;padding:12px;margin:0 0 10px}
+.mhead{display:flex;align-items:center;margin:0 0 10px}
+.mlogo{background:#fff;border-radius:999px;padding:6px 14px;display:flex;align-items:center}
+.mlogo img{display:block;height:22px;width:auto}
+.mname{border-radius:999px;padding:5px 14px;font-family:"Barlow Condensed";font-weight:700;font-size:18px}
+.mprem{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0}
+.mprem li{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600;line-height:1.2}
+.mprem li.f{padding-left:4px}
+.mprem img{width:34px;height:34px;object-fit:contain}
+.mprem em{font-style:normal;color:var(--ball);font-weight:800}
+.btn.lockd{opacity:.7;cursor:not-allowed;font-size:20px}
+.foot{margin-top:auto;padding-top:24px;font-size:10px;line-height:1.4;color:rgba(255,255,255,.45);text-align:center}
+
+/* ---------- panel ---------- */
+body.panel{background:#f3f6f9}
+.login{max-width:400px;margin:8vh auto;padding:0 18px}
+.login h1{font-size:40px;font-weight:800;margin:8px 0 6px}
+.login p{color:var(--mute);margin-bottom:20px}
+.pbar{background:#fff;border-bottom:1px solid var(--edge);position:sticky;top:0;z-index:5}
+.pbar .in{max-width:1240px;margin:0 auto;padding:12px max(3vw,16px);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.pbar .dot{width:14px;height:14px;border-radius:50%;background:var(--brand);flex:none}
+.pbar h1{font-size:28px;font-weight:800;margin-right:auto}
+.pbar select{min-height:42px;border:1.5px solid #c9d3de;border-radius:10px;padding:0 10px;background:#fff;font-size:16px}
+.pbar .who{color:var(--mute);font-size:14px}
+.pmain{max-width:1240px;margin:0 auto;padding:20px max(3vw,16px) 60px;display:grid;gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--edge);border-radius:16px;padding:16px}
+.kpi b{display:block;font-family:"Barlow Condensed";font-size:clamp(34px,5vw,46px);font-weight:800;line-height:1}
+.kpi span{color:var(--mute);font-size:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.pcard{background:#fff;border:1px solid var(--edge);border-radius:16px;padding:18px}
+.pcard h2{font-size:24px;font-weight:700;margin-bottom:12px}
+.pcard .hint{color:var(--mute);font-size:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .inp{flex:1 1 180px;min-height:46px;text-transform:uppercase;font-family:"Barlow Condensed";font-size:22px;font-weight:700}
+.out{margin-top:12px;border-radius:12px;padding:12px 14px;font-weight:600}
+.out.ok{background:#e3f5ea;color:var(--ok)}.out.warn{background:#fff4d6;color:#7a5600}.out.bad{background:#fde8e8;color:var(--bad)}
+.out:empty{display:none}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--edge)}
+td{padding:9px 8px;border-bottom:1px solid var(--soft);vertical-align:middle}
+td.t{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td input.stock{width:74px;min-height:38px;border:1.5px solid #c9d3de;border-radius:8px;padding:0 8px;text-align:right;font-size:16px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;background:var(--soft);white-space:nowrap}
+.pill.win{background:#e3f5ea;color:var(--ok)}.pill.done{background:var(--court);color:#fff}
+.qrbox{display:grid;justify-items:center;gap:12px;text-align:center}
+.qr{background:#fff;padding:12px;border-radius:14px;border:1px solid var(--edge)}
+.qr img,.qr canvas{display:block;width:200px;height:200px}
+.url{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.hours{display:grid;gap:6px}
+.hours div{display:grid;grid-template-columns:44px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:14px}
+.hours s{display:block;height:14px;border-radius:7px;background:var(--brand);text-decoration:none;min-width:4px}
+.hours em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tools .inp{flex:1 1 220px;min-height:42px}
+.scroll{overflow-x:auto}
+.big{font-family:"Barlow Condensed";font-size:34px;font-weight:800;line-height:1.05;margin:10px 0 4px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:20;max-width:92vw}
+.toast:empty{display:none}
+details summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--edge)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}.stack td:empty{display:none}}
+
+/* ---------- pantalla / cartel ---------- */
+body.pantalla{background:var(--court);color:#fff;min-height:100vh;margin:0}
+.scr{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);padding:clamp(24px,4vw,64px);align-items:center}
+.scr .brandName{display:inline-block;background:var(--brand);color:var(--brandInk);border-radius:14px;padding:6px 18px;font-family:"Barlow Condensed";font-weight:800;font-size:clamp(28px,4vw,48px);box-shadow:0 0 0 4px #fff}
+.scr .brandName.logo{background:#fff;padding:10px 22px}
+.scr .brandName.logo img{display:block;height:clamp(40px,6vw,80px);width:auto}
+.scr h1{font-size:clamp(46px,min(8vw,11vh),110px);font-weight:800;margin:16px 0 10px}
+.scr .sub{font-size:clamp(18px,2vw,26px);color:rgba(255,255,255,.85);max-width:640px}
+.scr .qrBig{background:#fff;border-radius:22px;padding:16px;display:inline-block;margin-top:18px;box-shadow:0 0 0 10px var(--brand)}
+.scr .qrBig img,.scr .qrBig canvas{display:block;width:clamp(170px,min(24vw,32vh),340px);height:clamp(170px,min(24vw,32vh),340px)}
+.feed{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,2vw,30px)}
+.feed h2{font-size:clamp(28px,3vw,40px);margin-bottom:6px}
+.feed .cnt{color:rgba(255,255,255,.75);font-size:18px;margin-bottom:16px}
+.feed ol{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.feed li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;background:rgba(255,255,255,.08);border-radius:14px;padding:10px 16px;font-size:clamp(17px,1.6vw,22px)}
+.feed li b{font-weight:700}.feed li span{color:var(--ball);font-weight:700;text-align:right}
+.feed li small{grid-column:1/-1;color:rgba(255,255,255,.6);font-size:14px}
+.feed .empty{color:rgba(255,255,255,.7)}
+.evline{margin-top:22px;color:rgba(255,255,255,.7);font-size:16px}
+@media(max-width:800px){.scr{grid-template-columns:minmax(0,1fr)}}
+@media print{body.pantalla{background:#fff;color:#0b2e52}.feed{display:none}.scr{grid-template-columns:1fr;text-align:center;min-height:auto;padding:30px}
+  .scr .sub,.evline{color:#0b2e52}.scr .qrBig{box-shadow:0 0 0 8px var(--brand)}}
+</style>
+
+</head>
+<body class="jugador">
+<video class="bgv" id="bgv" muted playsinline loop autoplay preload="auto" aria-hidden="true" hidden></video>
+<div class="bgShade" id="bgShade" hidden></div>
+<div class="wrap" id="app" data-marca="" data-promo="">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search), a = document.getElementById('app');
+    a.dataset.marca = (q.get('marca') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    a.dataset.promo = (q.get('p') === 'promo' || !a.dataset.marca) ? '1' : '';
+  })();
+</script>
+  <header class="top">
+    <div class="ev"><b id="evNombre">Feria del Padel 2026</b><small id="evInfo"></small></div>
+    <div class="tag" id="brandTag"></div>
+  </header>
+
+  <section id="sCargando" class="screen on"><div class="spinner"></div><p style="text-align:center">Cargando el stand…</p></section>
+
+  <section id="sError" class="screen">
+    <h1 class="title">Stand no encontrado</h1>
+    <p class="lead" id="errTxt">Escanea el código QR que está en el stand de la marca para participar.</p>
+  </section>
+
+  <section id="sBienvenida" class="screen">
+    <div class="wel">
+      <div class="ligaLogo" id="ligaLogo"><span>Liga Interclub<br>de Costa Rica</span></div>
+      <p class="welKick">Bienvenido a la</p>
+      <h1 class="welTitle" id="wTitulo">Feria del Padel 2026</h1>
+      <button class="btn cta" id="wGo" type="button">Empezar</button>
+    </div>
+  </section>
+
+  <section id="sAgenda" class="screen">
+    <p class="welKick">Programa del evento</p>
+    <h1 class="agTitle">Así vive la feria</h1>
+    <ol class="crono">
+      <li><b>1</b><div><h3>Feria del Padel</h3><p>Recorre los stands de todas las marcas.</p><div class="mapa" id="mapa"></div></div></li>
+      <li><b>2</b><div><h3>Partidos de exhibición</h3><p>Con Sanyo Gutiérrez · Cancha 2</p></div></li>
+      <li><b>3</b><div><h3>Presentación de la Liga 2027</h3><p>Escenario</p></div></li>
+      <li><b>4</b><div><h3>Ceremonia Liga Interclub 2026</h3><p>Premiación de la temporada · Escenario</p></div></li>
+    </ol>
+    <button class="btn cta" id="aGo" type="button">Ir a la ruleta</button>
+  </section>
+
+  <section id="sPromo" class="screen">
+    <p class="welKick">Sábado 12 de diciembre · Volea Escazú</p>
+    <h1 class="agTitle">Gira y gana en cada stand</h1>
+    <div class="cd" id="cd" aria-live="polite">
+      <div><b id="cdD">--</b><small>días</small></div>
+      <div><b id="cdH">--</b><small>horas</small></div>
+      <div><b id="cdM">--</b><small>min</small></div>
+      <div><b id="cdS">--</b><small>seg</small></div>
+    </div>
+    <div class="lockWrap" id="lockWrap"><span class="lockBadge" id="lockBadge">🔒 Se activa el 12 de diciembre</span></div>
+    <ol class="comoP">
+      <li><b>1</b><span>Escanea el QR en el stand de cada marca</span></li>
+      <li><b>2</b><span>Déjanos tus datos en 20 segundos</span></li>
+      <li><b>3</b><span>Gira la ruleta y llévate tu premio</span></li>
+    </ol>
+    <h2 class="pTitle">Premios por marca</h2>
+    <div id="mList"></div>
+  </section>
+
+  <section id="sForm" class="screen">
+    <h1 class="title">Escanea, gira y gana</h1>
+    <p class="lead">Déjanos tus datos y gira la ruleta de <b id="fMarca"></b>. En juego: <span id="fPremios"></span>.</p>
+    <ul class="pgrid" id="pGrid" hidden></ul>
+    <form id="form" class="card" novalidate autocomplete="on">
+      <div class="yo" id="yo" hidden><span>Hola de nuevo, <b id="yoNombre"></b></span><button type="button" id="noSoy">No soy yo</button></div>
+      <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="given-name" maxlength="60" required></div>
+      <div class="field"><label for="apellidos">Apellidos</label><input id="apellidos" name="apellidos" autocomplete="family-name" maxlength="80" required></div>
+      <div class="field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></div>
+      <div class="field"><label>Tu nivel de juego <span style="color:var(--mute);font-weight:500">(opcional)</span></label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="nivel" value="Iniciación"><span>Iniciación</span></label>
+          <label class="chip"><input type="radio" name="nivel" value="Intermedio"><span>Intermedio</span></label>
+          <label class="chip"><input type="radio" name="nivel" value="Avanzado"><span>Avanzado</span></label>
+          <label class="chip"><input type="radio" name="nivel" value="Competición"><span>Competición</span></label>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="consent" name="consent">
+        <span>Acepto que la Liga Interclub de Costa Rica y <b id="cMarca"></b> usen mis datos para enviarme información, novedades 2027 y ofertas. Puedo darme de baja cuando quiera.</span></label>
+      <p class="err" id="fErr" role="alert"></p>
+      <button class="btn cta" id="go" type="submit">Girar la ruleta</button>
+      <p class="fine">Un giro por persona en cada stand.</p>
+    </form>
+  </section>
+
+  <section id="sRuleta" class="screen">
+    <div class="wheelWrap"><div class="pointer"></div><canvas id="wheel" width="840" height="840" aria-label="Ruleta de premios"></canvas><div class="hub" id="hub"></div></div>
+    <p class="spinTxt" id="spinTxt">Girando…</p>
+  </section>
+
+  <section id="sResultado" class="screen">
+    <div class="res">
+      <p class="kick" id="rKick"></p>
+      <h1 id="rTitle"></h1>
+      <img class="rimg" id="rImg" alt="" hidden>
+      <div class="code" id="rCode" hidden></div>
+      <p class="t" id="rTxt"></p>
+    </div>
+    <div class="pass">
+      <h2>Pasaporte de la feria</h2>
+      <p id="passTxt"></p>
+      <ul class="stamps" id="stamps"></ul>
+    </div>
+  </section>
+
+  <p class="foot" id="foot">Organiza Liga Interclub de Costa Rica. Tus datos se tratan conforme a la Ley 8968 de Protección de Datos Personales y solo los reciben la organización y la marca de este stand.</p>
+</div>
+
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const app = $('#app');
+  const marcaId = app.dataset.marca;
+  const promo = app.dataset.promo === '1';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = $('#wheel'), cx = cv.getContext('2d');
+  let ev = null, segs = [], ang = 0, raf = 0;
+  const PAL = ['#e4572e', '#17a34a', '#2563eb', '#d61f69', '#7c3aed', '#f59e0b', '#0891b2', '#b91c1c'];
+
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem('feria26_jugador') || 'null'); } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem('feria26_jugador', JSON.stringify(v)); } catch (e) {} },
+    clear() { try { localStorage.removeItem('feria26_jugador'); } catch (e) {} }
+  };
+  const txt = (el, v) => { el.textContent = v == null ? '' : String(v); };
+  const msg = e => String((e && e.message) || e || 'Algo falló').replace(/^(Exception|Error):\s*/, '');
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+    document.querySelector('.top').hidden = id === 'sBienvenida' || id === 'sAgenda' || id === 'sPromo';
+    window.scrollTo(0, 0);
+  }
+  function inkFor(hex) {
+    const m = String(hex).replace('#', '').match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+    if (!m) return '#fff';
+    const [r, g, b] = m.slice(1).map(x => parseInt(x, 16) / 255);
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 0.6 ? '#0b2e52' : '#ffffff';
+  }
+  function logo(el, m) {
+    el.textContent = '';
+    const img = document.createElement('img');
+    img.src = m.logo; img.alt = m.nombre;
+    el.appendChild(img);
+  }
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/s$/, '').trim();
+  const foto = n => (ev && ev.marca && ev.marca.fotos || {})[norm(n)] || '';
+
+  function grid(d) {
+    const ul = $('#pGrid');
+    ul.textContent = '';
+    const con = d.premios.filter(n => foto(n));
+    if (!con.length) { ul.hidden = true; return; }
+    d.premios.forEach(n => {
+      const li = document.createElement('li');
+      const f = foto(n);
+      if (f) { const im = new Image(); im.src = f; im.alt = ''; li.appendChild(im); } else li.className = 'sin';
+      const s = document.createElement('span'); s.textContent = n; li.appendChild(s);
+      ul.appendChild(li);
+    });
+    ul.hidden = false;
+  }
+
+  function listar(a) {
+    a = a.map(s => s.charAt(0).toLowerCase() + s.slice(1));
+    return a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : (a[0] || '');
+  }
+
+  function init(d) {
+    ev = d;
+    txt($('#evNombre'), d.evento);
+    txt($('#evInfo'), [d.fecha, d.lugar].filter(Boolean).join(' · '));
+    if (!d.marca && !promo) { show('sError'); return; }
+    if (d.marca) setMarca(d);
+    if (d.liga) { const l = $('#ligaLogo'); l.textContent = ''; const im = new Image(); im.src = d.liga; im.alt = 'Liga Interclub de Costa Rica'; l.appendChild(im); l.classList.add('img'); }
+    txt($('#wTitulo'), d.evento);
+    const verVideo = src => {
+      const v = $('#bgv');
+      if (!$('#sBienvenida').classList.contains('on')) return;
+      v.muted = true; v.src = src;
+      v.addEventListener('playing', () => { v.hidden = false; $('#bgShade').hidden = false; }, { once: true });
+      v.play().catch(() => {});
+    };
+    if (d.videoHoja) {
+      google.script.run.withSuccessHandler(b64 => {
+        if (!b64) return;
+        const bin = atob(b64), u = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+        verVideo(URL.createObjectURL(new Blob([u], { type: 'video/mp4' })));
+      }).getVideo();
+    } else if (d.videoFondo) setTimeout(() => verVideo(d.videoFondo), 0);
+    mapa(d);
+    if (promo) { setPromo(d); txt($('#aGo'), 'Ver premios por marca'); }
+    else txt($('#aGo'), 'Ir a la ruleta de ' + d.marca.nombre);
+    show('sBienvenida');
+  }
+
+  function setMarca(d) {
+    const root = document.documentElement.style;
+    root.setProperty('--brand', d.marca.color);
+    root.setProperty('--brandInk', inkFor(d.marca.color));
+    txt($('#fMarca'), d.marca.nombre);
+    txt($('#cMarca'), d.marca.nombre);
+    if (d.marca.logo) {
+      logo($('#brandTag'), d.marca);
+      logo($('#hub'), d.marca);
+      $('#brandTag').classList.add('logo');
+    } else {
+      txt($('#brandTag'), d.marca.nombre);
+      txt($('#hub'), d.marca.nombre);
+    }
+    txt($('#fPremios'), d.premios.length ? listar(d.premios) : 'los últimos regalos de la marca');
+    grid(d);
+    buildSegs(d.ruleta || d.premios.map(n => ({ n: n, agotado: false })));
+    draw();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    prefill();
+    if (d.abierta === false) {
+      const g = $('#go'); g.disabled = true; g.classList.add('lockd');
+      txt(g, '🔒 Se activa el 12 de diciembre');
+    }
+  }
+
+  function setPromo(d) {
+    $('#foot').textContent = 'Organiza Liga Interclub de Costa Rica · Feria del Padel 2026 · Volea Escazú';
+    // Ruleta de muestra, bloqueada
+    $('#lockWrap').prepend(document.querySelector('.wheelWrap'));
+    const hub = $('#hub'); hub.textContent = '';
+    if (d.liga) { const im = new Image(); im.src = d.liga; im.alt = ''; hub.appendChild(im); }
+    const muestra = [];
+    (d.promo || []).forEach(m => m.premios.forEach(p => { if (muestra.indexOf(p.n) < 0 && muestra.length < 5) muestra.push(p.n); }));
+    buildSegs((muestra.length ? muestra : ['Pala', 'Camiseta', 'Gorra', 'Grip']).map(n => ({ n: n, agotado: false })));
+    draw();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    // Cuenta regresiva
+    const tick = () => {
+      const s = Math.max(0, Math.floor((d.abre - Date.now()) / 1000));
+      if (!s) {
+        $('#cd').hidden = true;
+        txt($('#lockBadge'), '¡Ya está activa! Escanea el QR en cada stand');
+        return;
+      }
+      const p2 = n => String(n).padStart(2, '0');
+      txt($('#cdD'), Math.floor(s / 86400)); txt($('#cdH'), p2(Math.floor(s % 86400 / 3600)));
+      txt($('#cdM'), p2(Math.floor(s % 3600 / 60))); txt($('#cdS'), p2(s % 60));
+      setTimeout(tick, 1000);
+    };
+    tick();
+    // Tarjetas por marca
+    const box = $('#mList'); box.textContent = '';
+    const el = (tag, cls, t) => { const e = document.createElement(tag); if (cls) e.className = cls; if (t != null) e.textContent = t; return e; };
+    (d.promo || []).forEach(m => {
+      const c = el('article', 'mcard'); c.style.setProperty('--mc', m.color);
+      const h = el('div', 'mhead');
+      if (m.logo) { const lg = el('span', 'mlogo'); const im = new Image(); im.src = m.logo; im.alt = m.nombre; lg.appendChild(im); h.appendChild(lg); }
+      else { const n = el('span', 'mname', m.nombre); n.style.background = m.color; n.style.color = inkFor(m.color); h.appendChild(n); }
+      c.appendChild(h);
+      const ul = el('ul', 'mprem');
+      m.premios.slice().sort((x, y) => x.stock - y.stock).forEach(p => {
+        const li = el('li', p.foto ? 'f' : '');
+        if (p.foto) { const im = new Image(); im.src = p.foto; im.alt = ''; li.appendChild(im); }
+        li.appendChild(el('span', '', p.n));
+        li.appendChild(el('em', '', '×' + p.stock));
+        ul.appendChild(li);
+      });
+      if (!m.premios.length) ul.appendChild(el('li', '', 'Premios por anunciar'));
+      c.appendChild(ul);
+      box.appendChild(c);
+    });
+  }
+  $('#wGo').addEventListener('click', () => { const v = $('#bgv'); v.pause(); v.hidden = true; $('#bgShade').hidden = true; show('sAgenda'); });
+  $('#aGo').addEventListener('click', () => { show(promo ? 'sPromo' : 'sForm'); if (promo) { cancelAnimationFrame(raf); lento(); } });
+  const PLANO = [
+    { t: 'Cancha 1', arriba: ['blackcrown', 'nox'], abajo: ['head', 'starvie'] },
+    { t: 'Cancha 2', zona: 'exhib', centro: 'Partido de exhibición', sub: 'Sanyo Gutiérrez' },
+    { t: '', zona: 'esc' },
+    { t: 'Cancha 3', arriba: ['babolat', 'bullpadel'], abajo: ['tecnifibre', 'joma', '4on'] }
+  ];
+  function mapa(d) {
+    const box = $('#mapa'), byId = {};
+    (d.marcas || []).forEach(m => { byId[m.id] = m; });
+    box.textContent = '';
+    const el = (tag, cls, txtc) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txtc != null) e.textContent = txtc; return e; };
+    const fila = ids => {
+      const f = el('div', 'pFila');
+      (ids || []).forEach(id => {
+        const m = byId[id]; if (!m) return;
+        const c = el('span', 'stand' + (d.marca && d.marca.id === id ? ' aqui' : ''), m.nombre);
+        c.style.background = m.color; c.style.color = inkFor(m.color);
+        f.appendChild(c);
+      });
+      return f;
+    };
+    PLANO.forEach(z => {
+      const col = el('div', 'pCol' + (z.zona ? ' ' + z.zona : ''));
+      col.appendChild(el('span', 'pTit', z.t));
+      if (z.zona === 'esc') {
+        const e = el('div', 'pEsc');
+        e.appendChild(el('span', 'pPant', 'Pantalla'));
+        e.appendChild(el('b', '', 'Escenario'));
+        e.appendChild(el('small', '', 'Liga 2027 · Ceremonia'));
+        col.appendChild(e);
+        col.appendChild(el('span', 'pSillas'));
+      } else {
+        const c = el('div', 'pCancha');
+        c.appendChild(el('i', 'pRed'));
+        if (z.zona === 'exhib') {
+          const t = el('div', 'pCentro'); t.appendChild(el('b', '', z.centro)); t.appendChild(el('small', '', z.sub)); c.appendChild(t);
+        } else { c.appendChild(fila(z.arriba)); c.appendChild(fila(z.abajo)); }
+        col.appendChild(c);
+      }
+      box.appendChild(col);
+    });
+  }
+
+  function prefill() {
+    const p = store.get();
+    const f = $('#form');
+    if (!p || !p.email) { $('#yo').hidden = true; return; }
+    f.nombre.value = p.nombre || ''; f.apellidos.value = p.apellidos || ''; f.email.value = p.email || '';
+    if (p.nivel) { const r = f.querySelector('input[name=nivel][value="' + CSS.escape(p.nivel) + '"]'); if (r) r.checked = true; }
+    txt($('#yoNombre'), p.nombre);
+    $('#yo').hidden = false;
+  }
+  $('#noSoy').addEventListener('click', () => {
+    store.clear();
+    const f = $('#form'); f.reset(); $('#yo').hidden = true; f.nombre.focus();
+  });
+
+  function buildSegs(pr) {
+    const blanks = ['Intenta otra vez', '¡Casi!'];
+    let base = [];
+    pr.forEach((p, i) => {
+      base.push(p.agotado ? { t: blanks[1], win: false } : { t: p.n, win: true, c: i });
+      base.push({ t: blanks[i % 2 ? 1 : 0], win: false });
+    });
+    if (!base.length) base = blanks.map(t => ({ t, win: false }));
+    segs = base.slice();
+    while (segs.length < 8) segs = segs.concat(base);
+    segs = segs.map(x => Object.assign({}, x));
+    let w = 0;
+    segs.forEach(x => {
+      if (x.win) { x.kind = (w++ % 2) ? 'navy' : 'white'; }
+      else x.kind = x.t === blanks[1] ? 'brand' : 'white';
+    });
+  }
+
+  let spinning = false;
+  function draw() {
+    const W = cv.width, r = W / 2, n = segs.length, a = 2 * Math.PI / n;
+    const brand = ev && ev.marca ? ev.marca.color : '#c8102e';
+    const VIVO = ['#e30613', '#0047bb', '#ffc400', '#00a651', '#ff6a00', '#8e24aa', '#00b5e2'];
+    const NAVY = '#13234a', INK = '#13234a', R = r * 0.83;
+    cx.clearRect(0, 0, W, W);
+    // aro exterior oscuro con luces (fijo)
+    cx.beginPath(); cx.arc(r, r, r - 4, 0, 2 * Math.PI); cx.fillStyle = '#1b1d22'; cx.fill();
+    cx.lineWidth = 6; cx.strokeStyle = '#e9ecf2'; cx.stroke();
+    cx.beginPath(); cx.arc(r, r, R + 10, 0, 2 * Math.PI); cx.lineWidth = 5; cx.strokeStyle = '#e9ecf2'; cx.stroke();
+    const dots = 28, blink = spinning ? Math.floor(performance.now() / 140) % 2 : -1;
+    for (let i = 0; i < dots; i++) {
+      const t = i * 2 * Math.PI / dots, dr = (r - 4 + R + 10) / 2;
+      cx.beginPath(); cx.arc(r + Math.cos(t) * dr, r + Math.sin(t) * dr, W * 0.0085, 0, 2 * Math.PI);
+      const on = blink < 0 || i % 2 === blink;
+      const lc = i % 2 ? '#ffd400' : '#ffffff';
+      cx.fillStyle = on ? lc : 'rgba(255,255,255,.22)';
+      cx.shadowColor = on ? lc : 'transparent'; cx.shadowBlur = on ? 12 : 0;
+      cx.fill();
+    }
+    cx.shadowBlur = 0;
+    // gajos
+    segs.forEach((s, i) => {
+      const c = ang + i * a - Math.PI / 2;
+      cx.beginPath(); cx.moveTo(r, r); cx.arc(r, r, R, c - a / 2, c + a / 2); cx.closePath();
+      const fill = s.win ? VIVO[s.c % VIVO.length] : s.kind === 'brand' ? brand : '#f4f5f8';
+      cx.fillStyle = fill; cx.fill();
+      // destello radial tipo pantalla LED
+      const g = cx.createRadialGradient(r, r, R * 0.15, r, r, R);
+      g.addColorStop(0, 'rgba(255,255,255,.18)'); g.addColorStop(1, 'rgba(0,0,0,.10)');
+      cx.fillStyle = g; cx.fill();
+      cx.strokeStyle = 'rgba(19,35,74,.35)'; cx.lineWidth = 2; cx.stroke();
+      cx.save(); cx.translate(r, r); cx.rotate(c);
+      cx.textAlign = 'right'; cx.textBaseline = 'middle';
+      const script = s.kind === 'brand';
+      cx.fillStyle = s.win ? inkFor(fill) : s.kind === 'brand' ? inkFor(brand) : INK;
+      let size = Math.round(W * (n > 10 ? 0.05 : 0.058));
+      const fam = script ? 'italic 600 ' : '800 ';
+      const label = script ? s.t : s.t.toUpperCase();
+      const maxW = R * 0.56, F = sz => cx.font = fam + sz + 'px "Barlow Condensed", "Arial Narrow", sans-serif';
+      F(size);
+      let lines = [label];
+      if (cx.measureText(label).width > maxW && label.includes(' ')) {
+        const wds = label.split(' '), h = Math.floor(wds.length / 2);
+        lines = [wds.slice(0, h).join(' '), wds.slice(h).join(' ')];
+        size = Math.round(size * 0.85); F(size);
+      }
+      const widest = () => Math.max(...lines.map(l => cx.measureText(l).width));
+      while (widest() > maxW && size > W * 0.03) { size -= 2; F(size); }
+      lines = lines.map(l => { let t = l; while (cx.measureText(t).width > maxW && t.length > 4) t = t.slice(0, -2) + '…'; return t; });
+      const lh = size * 0.95, y0 = -(lines.length - 1) * lh / 2;
+      lines.forEach((l, j) => cx.fillText(l, R * 0.93, y0 + j * lh));
+      cx.restore();
+    });
+  }
+
+  function lento() { ang += reduce ? 0 : 0.005; draw(); raf = requestAnimationFrame(lento); }
+  function idle() { ang += reduce ? 0.04 : 0.2; draw(); raf = requestAnimationFrame(idle); }
+
+  function land(idx, done) {
+    cancelAnimationFrame(raf); spinning = true;
+    const n = segs.length, a = 2 * Math.PI / n, two = 2 * Math.PI;
+    const goal = -idx * a + (Math.random() - 0.5) * a * 0.6;
+    const delta = (((goal - ang) % two) + two) % two + two * (reduce ? 1 : 4);
+    const from = ang, dur = reduce ? 900 : 4200, t0 = performance.now();
+    const step = t => {
+      const k = Math.min(1, (t - t0) / dur);
+      ang = from + delta * (1 - Math.pow(1 - k, 3));
+      draw();
+      if (k < 1) raf = requestAnimationFrame(step); else { spinning = false; draw(); done(); }
+    };
+    raf = requestAnimationFrame(step);
+  }
+
+  function pick(r) {
+    let idx = segs.map((s, i) => (r.gano ? (s.win && s.t === r.resultado) : !s.win) ? i : -1).filter(i => i >= 0);
+    if (!idx.length) idx = segs.map((s, i) => (s.win === r.gano ? i : -1)).filter(i => i >= 0);
+    if (!idx.length) idx = [0];
+    return idx[Math.floor(Math.random() * idx.length)];
+  }
+
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, err = $('#fErr'), btn = $('#go');
+    const nivelEl = f.querySelector('input[name=nivel]:checked');
+    const d = {
+      marca: marcaId, nombre: f.nombre.value.trim(), apellidos: f.apellidos.value.trim(),
+      email: f.email.value.trim(), nivel: nivelEl ? nivelEl.value : '', consentimiento: f.consent.checked
+    };
+    if (!d.nombre || !d.apellidos) { txt(err, 'Escribe tu nombre y tus apellidos.'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) { txt(err, 'Revisa tu correo electrónico.'); f.email.focus(); return; }
+    if (!d.consentimiento) { txt(err, 'Marca la casilla de autorización para participar.'); return; }
+    txt(err, '');
+    store.set({ nombre: d.nombre, apellidos: d.apellidos, email: d.email, nivel: d.nivel });
+    btn.disabled = true;
+    txt($('#spinTxt'), 'Girando…');
+    show('sRuleta');
+    idle();
+    google.script.run
+      .withSuccessHandler(r => {
+        btn.disabled = false;
+        if (r.repetido) { cancelAnimationFrame(raf); result(r); return; }
+        land(pick(r), () => { txt($('#spinTxt'), r.gano ? '¡Premio!' : 'Esta vez no…'); setTimeout(() => result(r), 700); });
+      })
+      .withFailureHandler(x => {
+        cancelAnimationFrame(raf); btn.disabled = false; show('sForm'); txt(err, msg(x));
+      })
+      .registrar(d);
+  });
+
+  function result(r) {
+    const marca = ev.marca.nombre;
+    const code = $('#rCode');
+    if (r.repetido) {
+      txt($('#rKick'), 'Ya giraste la ruleta en este stand');
+      txt($('#rTitle'), r.gano ? 'Tu premio: ' + r.resultado : 'Esa vez no hubo premio');
+      txt($('#rTxt'), r.gano
+        ? (r.canjeado ? 'Este premio ya fue entregado. ¡Disfrútalo!' : 'Muestra este código en el stand de ' + marca + ' para recogerlo.')
+        : 'Cada stand tiene su propia ruleta: prueba suerte en las demás marcas.');
+    } else if (r.gano) {
+      txt($('#rKick'), '¡Felicidades, ' + r.nombre + '!');
+      txt($('#rTitle'), 'Ganaste: ' + r.resultado);
+      txt($('#rTxt'), 'Muestra este código en el stand de ' + marca + ' para recoger tu premio. Haz una captura de pantalla por si acaso.');
+    } else {
+      txt($('#rKick'), 'Gracias por participar, ' + r.nombre);
+      txt($('#rTitle'), 'Esta vez la ruleta no paró en premio');
+      txt($('#rTxt'), 'Sigue recorriendo la feria: cada stand tiene su propia ruleta y otra oportunidad de ganar.');
+    }
+    const img = $('#rImg'), f = r.gano ? foto(r.resultado) : '';
+    img.hidden = !f;
+    if (f) img.src = f; else img.removeAttribute('src');
+    code.hidden = !r.codigo;
+    txt(code, r.codigo || '');
+    passport(r.pasaporte || []);
+    show('sResultado');
+  }
+
+  function passport(vis) {
+    const list = $('#stamps');
+    list.textContent = '';
+    ev.marcas.forEach(m => {
+      const li = document.createElement('li');
+      const ok = vis.indexOf(m.id) >= 0;
+      if (ok) { li.className = 'ok'; li.style.setProperty('--c', m.color); }
+      const i = document.createElement('i');
+      txt(i, ok ? '✓' : m.nombre.charAt(0));
+      li.appendChild(i);
+      li.appendChild(document.createTextNode(m.nombre));
+      list.appendChild(li);
+    });
+    const n = ev.marcas.filter(m => vis.indexOf(m.id) >= 0).length;
+    const faltan = Math.max(0, ev.minimo - n);
+    txt($('#passTxt'), faltan
+      ? 'Llevas ' + n + ' de ' + ev.marcas.length + ' stands. Visita ' + faltan + (faltan === 1 ? ' stand más' : ' stands más') + ' y entras al ' + ev.premioFinal + ', en la entrega de premios de la Liga Interclub.'
+      : 'Pasaporte completo: ya estás en el ' + ev.premioFinal + ', durante la entrega de premios de la Liga Interclub.');
+  }
+
+  google.script.run
+    .withSuccessHandler(init)
+    .withFailureHandler(e => { txt($('#errTxt'), msg(e)); show('sError'); })
+    [promo ? 'getPromo' : 'getEvento'](marcaId);
+}
+</script>
+</body>
+</html>
