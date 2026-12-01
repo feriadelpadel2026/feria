@@ -39,7 +39,7 @@
    PICTURE: la ruleta grande en el móvil; en el panel, el QR y los números del stand.
    COLOUR & TYPE: azul pista, blanco línea, amarillo pelota; Barlow Condensed + Barlow.
    LAYOUT: una columna en el móvil; panel en tarjetas que se apilan bajo 760px. */
-:root{--court:#0b0b0d;--court2:#002b7f;--line:rgba(255,255,255,.16);--ball:#ce1126;--cr-blue:#002b7f;--cr-red:#ce1126;--cr-red-txt:#ef3349;--ink:#0f1b2a;--mute:#5b6b7d;
+:root{--court:#0b0b0d;--court2:#002b7f;--line:rgba(255,255,255,.16);--ball:#d4af37;--cr-blue:#002b7f;--cr-red:#ce1126;--cr-red-txt:#ef3349;--gold:#d4af37;--gold-txt:#e6c25c;--ink:#0f1b2a;--mute:#5b6b7d;
   --soft:#eef2f6;--edge:#dfe6ee;--brand:#111111;--brandInk:#fff;--ok:#0a7d43;--bad:#c62828}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -279,30 +279,30 @@ body.pantalla{background:var(--court);color:#fff;min-height:100vh;margin:0}
 /* Tema negro · bandera de Costa Rica (azul, blanco, rojo) */
 body.jugador::before{content:"";position:fixed;left:0;right:0;top:0;height:8px;z-index:5;pointer-events:none;
   background:linear-gradient(180deg,var(--cr-blue) 0 16.6%,#fff 16.6% 33.3%,var(--cr-red) 33.3% 66.6%,#fff 66.6% 83.3%,var(--cr-blue) 83.3%)}
-.cta{background:var(--cr-red);color:#fff}
-.cta:hover{background:#b00e20}
-.welKick{color:var(--cr-red-txt)}
+.cta{background:var(--gold);color:#0b0b0d}
+.cta:hover{background:#c29f2e}
+.welKick{color:var(--gold-txt)}
 .crono li>b,.comoP b,.pasos b{background:var(--cr-blue);color:#fff;box-shadow:0 0 0 2px #fff}
 .crono:before{background:rgba(255,255,255,.28)}
-.lockBadge{background:var(--cr-red);color:#fff}
+.lockBadge{background:var(--gold);color:#0b0b0d}
 .cd div{background:rgba(255,255,255,.07);border-top:4px solid var(--cr-blue)}
 .cd div:nth-child(2),.cd div:nth-child(3){border-top-color:#fff}
-.cd div:nth-child(4){border-top-color:var(--cr-red)}
+.cd div:nth-child(4){border-top-color:var(--gold)}
 .cd b{color:#fff}
 .cd small{color:rgba(255,255,255,.75)}
 .mprem li,.comoP li{background:rgba(255,255,255,.08)}
 .mcard,.pass,.feed{background:rgba(255,255,255,.06)}
-.mprem em{color:var(--cr-red-txt)}
+.mprem em{color:var(--gold-txt)}
 .pEsc{background:var(--cr-blue);border-color:#fff}
 .pEsc b{color:#fff}
 .pPant{background:#fff;color:#0b0b0d}
-.stand.aqui{outline-color:var(--cr-red)}
-.spinner{border-color:rgba(255,255,255,.25);border-top-color:var(--cr-red)}
-.code{border-color:var(--cr-red);color:var(--cr-blue)}
-.feed li span{color:var(--cr-red-txt)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline-color:var(--cr-red)}
+.stand.aqui{outline-color:var(--gold)}
+.spinner{border-color:rgba(255,255,255,.25);border-top-color:var(--gold)}
+.code{border-color:var(--gold);color:var(--cr-blue)}
+.feed li span{color:var(--gold-txt)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline-color:var(--gold)}
 .chip input:checked+span{background:var(--cr-blue);border-color:var(--cr-blue)}
-.check input{accent-color:var(--cr-red)}
+.check input{accent-color:var(--gold)}
 .foot{color:rgba(255,255,255,.55)}
 </style>
 
