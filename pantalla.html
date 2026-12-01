@@ -336,7 +336,7 @@ body.pantalla{background:var(--court);color:#fff;min-height:100vh;margin:0}
     txt($('#sub'), 'Déjanos tus datos y gira la ruleta de ' + d.marca.nombre + '.' + (p.length ? ' En juego: ' +
       (p.length > 1 ? p.slice(0, -1).join(', ') + ' y ' + p[p.length - 1] : p[0]) + '.' : ''));
     txt($('#evline'), [d.evento, d.fecha, d.lugar].filter(Boolean).join(' · '));
-    if (window.QRCode) new QRCode($('#qr'), { text: 'https://danielgrosso-art.github.io/feria/?marca=' + encodeURIComponent(d.marca.id), width: 600, height: 600, colorDark: '#0b2e52', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+    if (window.QRCode) new QRCode($('#qr'), { text: 'https://feriadelpadel2026.github.io/feria/?marca=' + encodeURIComponent(d.marca.id), width: 600, height: 600, colorDark: '#0b2e52', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
     poll();
     setInterval(() => { if (!document.hidden) poll(); }, 10000);
   }).getEvento(id);
