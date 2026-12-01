@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Panel de marcas · Feria del Padel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#13234a">
+<meta property="og:title" content="Feria del Padel 2026">
+<meta property="og:description" content="Sábado 12 de diciembre · Volea Escazú. Gira la ruleta en cada stand y gana premios de las mejores marcas.">
+<script>
+// Puente: la página vive fuera de Google y habla con Apps Script por su API JSON.
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbwkk3zo0yavWLoektsBCOvCFVWp6XISPHTYYReiTYn5uhiq8i1CI4m5vRBt3vf3Krx-RQ/exec';
+  function mk(ok, ko) {
+    return new Proxy({}, { get: function (_, k) {
+      if (k === 'withSuccessHandler') return function (h) { return mk(h, ko); };
+      if (k === 'withFailureHandler') return function (h) { return mk(ok, h); };
+      return function () {
+        var args = Array.prototype.slice.call(arguments);
+        var seguro = ['registrar', 'canjear', 'ajustarStock', 'sorteoFinal', 'cambiarPassword', 'login'].indexOf(k) < 0;
+        var intento = function (n) {
+          fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: k, args: args }), credentials: 'omit' })
+            .then(function (r) { return r.json(); })
+            .then(function (o) { if (o.ok) { ok && ok(o.r); } else { ko && ko(new Error(o.e)); } })
+            .catch(function () { if (n > 0 && seguro) setTimeout(function () { intento(n - 1); }, 800); else ko && ko(new Error('Sin conexión. Revisa tu internet e inténtalo de nuevo.')); });
+        };
+        intento(2);
+      };
+    } });
+  }
+  window.google = { script: { run: mk() } };
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: deportivo y limpio, como la señalética de un torneo de padel.
+   IDEA: la pista azul con sus líneas blancas; cada stand pinta la ruleta con el color de su marca.
+   PICTURE: la ruleta grande en el móvil; en el panel, el QR y los números del stand.
+   COLOUR & TYPE: azul pista, blanco línea, amarillo pelota; Barlow Condensed + Barlow.
+   LAYOUT: una columna en el móvil; panel en tarjetas que se apilan bajo 760px. */
+:root{--court:#0b2e52;--court2:#0f3d6b;--line:rgba(255,255,255,.13);--ball:#dff23d;--ink:#0f1b2a;--mute:#5b6b7d;
+  --soft:#eef2f6;--edge:#dfe6ee;--brand:#0f3d6b;--brandInk:#fff;--ok:#0a7d43;--bad:#c62828}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font:16px/1.5 Barlow,system-ui,-apple-system,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,select{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:0;border-radius:12px;
+  font-weight:600;cursor:pointer;background:var(--court);color:#fff;text-decoration:none;white-space:nowrap}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:wait}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:600;font-size:15px}
+.field input,.inp{min-height:50px;padding:0 14px;border:1.5px solid #c9d3de;border-radius:12px;background:#fff;color:var(--ink);font-size:16px;width:100%}
+.err{color:var(--bad);font-weight:600;font-size:15px;min-height:1.4em;margin:4px 0 10px}
+.screen{display:none}.screen.on{display:block;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}}
+.spinner{width:42px;height:42px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:var(--ball);animation:sp 1s linear infinite;margin:40px auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------- jugador ---------- */
+body.jugador{background:var(--court);color:#fff;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:18px 18px 14px}
+.jugador .wrap{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.ev b{display:block;font-family:"Barlow Condensed";font-size:21px;font-weight:700;line-height:1.1}
+.ev small{color:rgba(255,255,255,.72);font-size:14px}
+.tag{background:var(--brand);color:var(--brandInk);border-radius:999px;padding:8px 14px;font-family:"Barlow Condensed";font-weight:700;font-size:19px;
+  box-shadow:0 0 0 3px rgba(255,255,255,.9);white-space:nowrap}
+.tag:empty{display:none}
+.tag.logo{background:#fff;padding:6px 14px;display:flex;align-items:center}
+.tag.logo img{display:block;height:30px;width:auto}
+.hub img{display:block;width:72%;height:auto}
+.title{font-size:clamp(38px,11vw,52px);font-weight:800;margin-bottom:10px}
+.lead{color:rgba(255,255,255,.85);font-size:17px;margin-bottom:20px}
+.card{background:#fff;color:var(--ink);border-radius:18px;padding:20px;box-shadow:0 22px 50px rgba(0,0,0,.28)}
+.yo{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:15px}
+.yo button{background:none;border:0;color:var(--court2);font-weight:700;text-decoration:underline;cursor:pointer;min-height:36px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0}
+.chip span{display:inline-flex;min-height:44px;align-items:center;padding:0 15px;border-radius:999px;border:1.5px solid #c9d3de;font-weight:600;font-size:15px;cursor:pointer}
+.chip input:checked+span{background:var(--court);color:#fff;border-color:var(--court)}
+.chip input:focus-visible+span{outline:3px solid var(--ball);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:16px 0 4px;line-height:1.4}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--court);margin:0}
+.cta{width:100%;min-height:58px;background:var(--ball);color:var(--court);font-family:"Barlow Condensed";font-size:24px;font-weight:800;border-radius:14px}
+.fine{font-size:13px;color:var(--mute);margin-top:12px;text-align:center}
+.wheelWrap{position:relative;width:min(86vw,420px);aspect-ratio:1;margin:30px auto 18px}
+.wheelWrap canvas{width:100%;height:100%;display:block;border-radius:50%;
+  box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.pointer{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;
+  border-right:19px solid transparent;border-top:40px solid #eef0f6;filter:drop-shadow(0 0 1px #9aa3b5) drop-shadow(0 4px 3px rgba(0,0,0,.45));z-index:2}
+.hub{position:absolute;inset:0;margin:auto;width:22%;height:22%;border-radius:50%;background:#fff;display:grid;place-items:center;
+  box-shadow:0 0 0 3px var(--brand),0 0 0 9px #1b1d22,0 0 0 11px #e9ecf2,0 6px 14px rgba(0,0,0,.35);color:var(--court);font-family:"Barlow Condensed";font-weight:800;font-size:clamp(14px,4vw,20px);text-align:center;line-height:1}
+.bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.bgShade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(11,46,82,.55),rgba(11,46,82,.8))}
+.bgv[hidden],.bgShade[hidden]{display:none}
+.jugador .wrap{position:relative;z-index:2}
+.wel{text-align:center;min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+.ligaLogo{width:min(64vw,260px);margin:0 auto 34px;display:grid;place-items:center}
+.ligaLogo span{color:#fff;font-family:"Barlow Condensed";font-weight:800;font-size:19px;line-height:1.05}
+.ligaLogo img{width:100%;height:auto;display:block}
+.welKick{font-family:Montserrat,"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--ball);margin:0}
+.welTitle{font-family:Montserrat,"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(36px,10.5vw,52px);line-height:1.02;letter-spacing:-.01em;margin:4px 0 40px}
+.welInfo{color:rgba(255,255,255,.7);font-size:15px;margin:0 0 40px}
+.welStand{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:22px;color:rgba(255,255,255,.8);font-size:15px}
+.welBrand{background:#fff;border-radius:999px;padding:8px 20px;min-height:46px;display:flex;align-items:center;color:var(--court);font-family:"Barlow Condensed";font-weight:800;font-size:22px}
+.welBrand img{display:block;height:32px;width:auto}
+.pasos{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pasos li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pasos b{width:32px;height:32px;border-radius:50%;background:var(--ball);color:var(--court);display:grid;place-items:center;font-family:"Barlow Condensed";font-size:19px}
+.pasos span{font-family:"Barlow Condensed";font-weight:700;font-size:16px;line-height:1.1}
+.welNota{color:rgba(255,255,255,.8);font-size:14px;margin:0 0 20px}
+.welNota b{color:#fff}
+.agTitle{font-family:Montserrat,"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(30px,8.5vw,40px);line-height:1.05;margin:6px 0 22px}
+.crono{list-style:none;padding:0;margin:0 0 26px;position:relative}
+.crono:before{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:2px;background:rgba(255,255,255,.18)}
+.crono li{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:20px}
+.crono li:last-child{padding-bottom:0}
+.crono li>b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--ball);color:var(--court);display:grid;place-items:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:16px;position:relative;z-index:1}
+.crono li>div{flex:1;min-width:0;padding-top:4px}
+.crono h3{font-family:Montserrat,"Barlow Condensed",sans-serif;font-weight:800;font-size:18px;line-height:1.2;margin:0 0 2px}
+.crono p{color:rgba(255,255,255,.72);font-size:14px;margin:0}
+.mapa{margin:14px 0 0 -50px;display:grid;grid-template-columns:1fr 1fr .72fr 1fr;gap:6px;align-items:stretch}
+.pCol{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}
+.pTit{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12px;text-align:center;color:rgba(255,255,255,.85);min-height:15px}
+.pCancha{position:relative;aspect-ratio:1/2;background:#1f5aa6;border:2px solid #0a2547;border-radius:6px;display:flex;flex-direction:column;justify-content:space-between;padding:5px 3px;overflow:hidden}
+.pCancha:before{content:"";position:absolute;left:0;right:0;top:30%;bottom:30%;border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
+.pCancha:after{content:"";position:absolute;left:50%;top:30%;bottom:30%;border-left:1px solid rgba(255,255,255,.35)}
+.pRed{position:absolute;left:-2px;right:-2px;top:50%;height:2px;background:#fff;z-index:1}
+.exhib .pCancha{background:#c9a227}
+.pCentro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2;padding:0 4px}
+.pCentro b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:13px;line-height:1.05;color:#0b2e52;background:rgba(201,162,39,.92);padding:2px 0}
+.pCentro small{font-size:10px;font-weight:600;color:#0b2e52;line-height:1.1;margin-top:3px;background:rgba(201,162,39,.92)}
+.pFila{display:flex;flex-wrap:wrap;gap:3px;position:relative;z-index:2}
+.pEsc{background:#0b2e52;border:2px solid var(--ball);border-radius:6px;padding:14px 3px 7px;text-align:center;position:relative;display:flex;flex-direction:column;gap:2px}
+.pEsc b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:11px;color:var(--ball);line-height:1}
+.pEsc small{font-size:8.5px;line-height:1.15;color:#fff}
+.pPant{position:absolute;top:-1px;left:-2px;right:-2px;background:#000;color:#fff;font-size:7.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px 4px 0 0;padding:1px 0}
+.pSillas{flex:1;min-height:80px;background-image:radial-gradient(circle,rgba(255,255,255,.35) 1.6px,transparent 1.8px);background-size:7px 7px;border-radius:4px;margin-top:4px}
+.stand{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:11px;padding:3px 2px;border-radius:4px;border:1.5px solid rgba(255,255,255,.9);line-height:1.05;text-align:center;flex:1 1 100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stand.aqui{outline:3px solid var(--ball);outline-offset:1px;position:relative}
+.aquiTxt{display:block;margin:10px 0 0 -50px;font-size:14px;color:rgba(255,255,255,.85)}
+.aquiTxt i{display:inline-block;vertical-align:-1px;margin-right:9px;width:12px;height:12px;border-radius:3px;outline:3px solid var(--ball);outline-offset:1px;background:transparent;flex:none}
+.aquiTxt[hidden]{display:none}
+.spinTxt{text-align:center;font-family:"Barlow Condensed";font-size:26px;font-weight:700}
+.res{text-align:center;padding:10px 0 4px}
+.pgrid{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 18px;padding:0}
+.pgrid li{flex:0 0 calc((100% - 20px) / 3);max-width:180px;background:none;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pgrid img{height:86px;width:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.pgrid li.sin{justify-content:center;min-height:118px}
+.pgrid span{font-family:"Barlow Condensed";font-weight:700;font-size:17px;color:#fff;text-align:center;line-height:1.1}
+.rimg{display:block;margin:0 auto 18px;width:min(240px,60vw);height:min(240px,60vw);object-fit:contain;background:#fff;border-radius:22px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.kick{color:rgba(255,255,255,.8);font-size:17px;margin-bottom:8px}
+.res h1{font-size:clamp(40px,12vw,56px);font-weight:800;margin-bottom:16px}
+.code{display:inline-block;font-family:"Barlow Condensed";font-weight:800;font-size:46px;letter-spacing:.05em;background:#fff;color:var(--court);
+  border-radius:16px;padding:8px 22px;border:3px dashed var(--brand);margin-bottom:14px}
+.res p.t{color:rgba(255,255,255,.86);font-size:17px;max-width:420px;margin:0 auto}
+.pass{margin-top:26px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pass h2{font-size:26px;margin-bottom:6px}
+.pass p{color:rgba(255,255,255,.82);font-size:15px}
+.stamps{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+.stamps li{text-align:center;font-size:13px;font-weight:600;color:rgba(255,255,255,.6)}
+.stamps i{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 6px;border-radius:50%;border:2px dashed rgba(255,255,255,.35);font-style:normal;
+  font-family:"Barlow Condensed";font-weight:800;font-size:22px}
+.stamps li.ok{color:#fff}
+.stamps li.ok i{background:var(--c);border:3px solid #fff;color:#fff}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 6px}
+.cd div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 4px 8px;text-align:center}
+.cd b{display:block;font-family:Montserrat,sans-serif;font-weight:800;font-size:28px;line-height:1.1;color:var(--ball)}
+.cd small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.lockWrap{position:relative;margin:0 0 30px}
+.lockWrap .wheelWrap{margin-bottom:0}
+.lockWrap .hub{background:#13234a}
+.lockBadge{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);z-index:3;background:var(--ball);color:var(--court);font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.comoP{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:1fr;gap:8px}
+.comoP li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;font-size:15px;font-weight:600}
+.comoP b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ball);color:var(--court);display:grid;place-items:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:14px}
+.pTitle{font-family:Montserrat,"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;margin:0 0 12px}
+.mcard{background:rgba(255,255,255,.06);border-left:4px solid var(--mc,#fff);border-radius:14px;padding:12px;margin:0 0 10px}
+.mhead{display:flex;align-items:center;margin:0 0 10px}
+.mlogo{background:#fff;border-radius:999px;padding:6px 14px;display:flex;align-items:center}
+.mlogo img{display:block;height:22px;width:auto}
+.mname{border-radius:999px;padding:5px 14px;font-family:"Barlow Condensed";font-weight:700;font-size:18px}
+.mprem{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0}
+.mprem li{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600;line-height:1.2}
+.mprem li.f{padding-left:4px}
+.mprem img{width:34px;height:34px;object-fit:contain}
+.mprem em{font-style:normal;color:var(--ball);font-weight:800}
+.mprem li.pend{background:none;border:1px dashed rgba(255,255,255,.3);color:rgba(255,255,255,.75);font-style:italic}
+.btn.lockd{opacity:.7;cursor:not-allowed;font-size:20px}
+.foot{margin-top:auto;padding-top:24px;font-size:10px;line-height:1.4;color:rgba(255,255,255,.45);text-align:center}
+
+/* ---------- panel ---------- */
+body.panel{background:#f3f6f9}
+.login{max-width:400px;margin:8vh auto;padding:0 18px}
+.login h1{font-size:40px;font-weight:800;margin:8px 0 6px}
+.login p{color:var(--mute);margin-bottom:20px}
+.pbar{background:#fff;border-bottom:1px solid var(--edge);position:sticky;top:0;z-index:5}
+.pbar .in{max-width:1240px;margin:0 auto;padding:12px max(3vw,16px);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.pbar .dot{width:14px;height:14px;border-radius:50%;background:var(--brand);flex:none}
+.pbar h1{font-size:28px;font-weight:800;margin-right:auto}
+.pbar select{min-height:42px;border:1.5px solid #c9d3de;border-radius:10px;padding:0 10px;background:#fff;font-size:16px}
+.pbar .who{color:var(--mute);font-size:14px}
+.pmain{max-width:1240px;margin:0 auto;padding:20px max(3vw,16px) 60px;display:grid;gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--edge);border-radius:16px;padding:16px}
+.kpi b{display:block;font-family:"Barlow Condensed";font-size:clamp(34px,5vw,46px);font-weight:800;line-height:1}
+.kpi span{color:var(--mute);font-size:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.pcard{background:#fff;border:1px solid var(--edge);border-radius:16px;padding:18px}
+.pcard h2{font-size:24px;font-weight:700;margin-bottom:12px}
+.pcard .hint{color:var(--mute);font-size:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .inp{flex:1 1 180px;min-height:46px;text-transform:uppercase;font-family:"Barlow Condensed";font-size:22px;font-weight:700}
+.out{margin-top:12px;border-radius:12px;padding:12px 14px;font-weight:600}
+.out.ok{background:#e3f5ea;color:var(--ok)}.out.warn{background:#fff4d6;color:#7a5600}.out.bad{background:#fde8e8;color:var(--bad)}
+.out:empty{display:none}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--edge)}
+td{padding:9px 8px;border-bottom:1px solid var(--soft);vertical-align:middle}
+td.t{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td input.stock{width:74px;min-height:38px;border:1.5px solid #c9d3de;border-radius:8px;padding:0 8px;text-align:right;font-size:16px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;background:var(--soft);white-space:nowrap}
+.pill.win{background:#e3f5ea;color:var(--ok)}.pill.done{background:var(--court);color:#fff}
+.qrbox{display:grid;justify-items:center;gap:12px;text-align:center}
+.qr{background:#fff;padding:12px;border-radius:14px;border:1px solid var(--edge)}
+.qr img,.qr canvas{display:block;width:200px;height:200px}
+.url{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.hours{display:grid;gap:6px}
+.hours div{display:grid;grid-template-columns:44px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:14px}
+.hours s{display:block;height:14px;border-radius:7px;background:var(--brand);text-decoration:none;min-width:4px}
+.hours em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tools .inp{flex:1 1 220px;min-height:42px}
+.scroll{overflow-x:auto}
+.big{font-family:"Barlow Condensed";font-size:34px;font-weight:800;line-height:1.05;margin:10px 0 4px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:20;max-width:92vw}
+.toast:empty{display:none}
+details summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--edge)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}.stack td:empty{display:none}}
+
+/* ---------- pantalla / cartel ---------- */
+body.pantalla{background:var(--court);color:#fff;min-height:100vh;margin:0}
+.scr{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);padding:clamp(24px,4vw,64px);align-items:center}
+.scr .brandName{display:inline-block;background:var(--brand);color:var(--brandInk);border-radius:14px;padding:6px 18px;font-family:"Barlow Condensed";font-weight:800;font-size:clamp(28px,4vw,48px);box-shadow:0 0 0 4px #fff}
+.scr .brandName.logo{background:#fff;padding:10px 22px}
+.scr .brandName.logo img{display:block;height:clamp(40px,6vw,80px);width:auto}
+.scr h1{font-size:clamp(46px,min(8vw,11vh),110px);font-weight:800;margin:16px 0 10px}
+.scr .sub{font-size:clamp(18px,2vw,26px);color:rgba(255,255,255,.85);max-width:640px}
+.scr .qrBig{background:#fff;border-radius:22px;padding:16px;display:inline-block;margin-top:18px;box-shadow:0 0 0 10px var(--brand)}
+.scr .qrBig img,.scr .qrBig canvas{display:block;width:clamp(170px,min(24vw,32vh),340px);height:clamp(170px,min(24vw,32vh),340px)}
+.feed{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,2vw,30px)}
+.feed h2{font-size:clamp(28px,3vw,40px);margin-bottom:6px}
+.feed .cnt{color:rgba(255,255,255,.75);font-size:18px;margin-bottom:16px}
+.feed ol{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.feed li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;background:rgba(255,255,255,.08);border-radius:14px;padding:10px 16px;font-size:clamp(17px,1.6vw,22px)}
+.feed li b{font-weight:700}.feed li span{color:var(--ball);font-weight:700;text-align:right}
+.feed li small{grid-column:1/-1;color:rgba(255,255,255,.6);font-size:14px}
+.feed .empty{color:rgba(255,255,255,.7)}
+.evline{margin-top:22px;color:rgba(255,255,255,.7);font-size:16px}
+@media(max-width:800px){.scr{grid-template-columns:minmax(0,1fr)}}
+@media print{body.pantalla{background:#fff;color:#0b2e52}.feed{display:none}.scr{grid-template-columns:1fr;text-align:center;min-height:auto;padding:30px}
+  .scr .sub,.evline{color:#0b2e52}.scr .qrBig{box-shadow:0 0 0 8px var(--brand)}}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body class="panel" data-base="">
+
+<section id="vLogin" class="login screen on">
+  <form id="fLogin" class="pcard" novalidate>
+    <p class="cond" style="font-size:18px;color:var(--mute)">Feria del Padel 2026 · Volea Escazú</p>
+    <h1>Panel de marcas</h1>
+    <p>Entra con el usuario y la contraseña que te dio la organización. La sesión queda abierta en este teléfono durante el evento.</p>
+    <div class="field"><label for="lu">Usuario</label><input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+    <div class="field"><label for="lp">Contraseña</label><input id="lp" type="password" autocomplete="current-password"></div>
+    <p class="err" id="lErr" role="alert"></p>
+    <button class="btn" style="width:100%" id="lBtn">Entrar</button>
+<p class="fine">¿Problemas para entrar? Liga Interclub · 6386 0872</p>
+  </form>
+</section>
+
+<section id="vDash" class="screen">
+  <header class="pbar"><div class="in">
+    <span class="dot"></span><h1 id="dTitle">Marca</h1>
+    <select id="selMarca" hidden aria-label="Marca"></select>
+    <span class="who" id="dWho"></span>
+    <button class="btn alt sm" id="bRefresh" type="button">Actualizar</button>
+    <button class="btn alt sm" id="bOut" type="button">Salir</button>
+  </div></header>
+
+  <main class="pmain">
+    <div class="kpis">
+      <div class="kpi"><b id="kReg">0</b><span>Registros</span></div>
+      <div class="kpi"><b id="kUni">0</b><span>Personas únicas</span></div>
+      <div class="kpi"><b id="kWin">0</b><span>Premios ganados</span></div>
+      <div class="kpi"><b id="kDone">0</b><span>Premios entregados</span></div>
+    </div>
+
+    <div class="cols">
+      <div style="display:grid;gap:16px">
+        <div class="pcard">
+          <h2>Entregar un premio</h2>
+          <p class="hint">Escribe el código que el jugador muestra en su móvil. Cada código solo se entrega una vez.</p>
+          <form class="row" id="fCanje" novalidate>
+            <input class="inp" id="cCode" placeholder="STA-7K2Q" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código del premio">
+            <button class="btn" id="cBtn">Marcar entregado</button>
+          </form>
+          <div class="out" id="cOut" role="status"></div>
+        </div>
+
+        <div class="pcard">
+          <h2>Premios en juego</h2>
+          <p class="hint">Cambia el stock cuando quieras; la ruleta reparte lo que queda entre los participantes que faltan. Los premios con hora no salen antes de esa hora.</p>
+          <div class="scroll"><table class="stack" id="tPrem"><thead><tr><th>Premio</th><th class="n">Stock</th><th class="n">Ganados</th><th class="n">Entregados</th><th class="n">Quedan</th><th>Desde</th></tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <div class="pcard" id="cResumen" hidden>
+          <h2>Todas las marcas</h2>
+          <div class="scroll"><table class="stack" id="tRes"><thead><tr><th>Marca</th><th class="n">Registros</th><th class="n">Ganados</th><th class="n">Entregados</th><th class="n">Quedan</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:16px">
+        <div class="pcard" id="cQR">
+          <h2>QR del stand</h2>
+          <div class="qrbox">
+            <div class="qr" id="qr"></div>
+            <p class="url" id="qrUrl"></p>
+            <div class="row" style="justify-content:center">
+              <button class="btn sm" type="button" id="bCopy">Copiar enlace</button>
+              <a class="btn alt sm" id="bPng" download="qr-stand.png" href="#">Descargar QR</a>
+              <a class="btn alt sm" id="bScreen" href="#" target="_blank" rel="noopener">Pantalla / cartel</a>
+            </div>
+          </div>
+          <p class="hint" id="qrHint" hidden>Elige una marca arriba para ver su QR.</p>
+        </div>
+
+        <div class="pcard" id="cSorteo" hidden>
+          <h2>Sorteo final</h2>
+          <p class="hint" id="sTxt"></p>
+          <button class="btn" type="button" id="bSorteo">Sortear ganador</button>
+          <div id="sOut"></div>
+          <ol id="sList" style="padding-left:20px;color:var(--mute);font-size:14px"></ol>
+        </div>
+
+        <div class="pcard">
+          <h2>Participación por hora</h2>
+          <div class="hours" id="hours"></div>
+        </div>
+
+        <div class="pcard">
+          <details>
+            <summary>Cambiar mi contraseña</summary>
+            <form id="fPass" novalidate style="margin-top:10px">
+              <div class="field"><label for="pa">Contraseña actual</label><input id="pa" type="password" autocomplete="current-password"></div>
+              <div class="field"><label for="pn">Nueva contraseña (mínimo 8)</label><input id="pn" type="password" autocomplete="new-password"></div>
+              <button class="btn sm">Guardar</button>
+              <div class="out" id="pOut"></div>
+            </form>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <h2>Registros</h2>
+      <div class="tools">
+        <input class="inp" id="q" type="search" placeholder="Buscar por nombre, correo o código" aria-label="Buscar">
+        <button class="btn sm" type="button" id="bCsv">Descargar CSV</button>
+        <button class="btn alt sm" type="button" id="bCsvCopy">Copiar CSV</button>
+      </div>
+      <div class="scroll"><table class="stack" id="tReg"><thead><tr><th>Hora</th><th id="thMarca" hidden>Marca</th><th>Nombre</th><th>Correo</th><th>Nivel</th><th>Resultado</th><th>Código</th></tr></thead><tbody></tbody></table></div>
+      <p class="hint" id="regMore" style="margin-top:10px"></p>
+    </div>
+  </main>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells;let j=0,k=0;for(;k<h.length;k++){if(h[k].hidden)continue;if(j===i)break;j++;}c.dataset.l=h[k]?h[k].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const BASE = document.body.dataset.base;
+  const WEB = 'https://danielgrosso-art.github.io/feria/';
+  let token = null, data = null, sel = '', armed = false;
+  const ss = {
+    get() { try { return localStorage.getItem('feria26_tok'); } catch (e) { return null; } },
+    set(v) { try { v ? localStorage.setItem('feria26_tok', v) : localStorage.removeItem('feria26_tok'); } catch (e) {} }
+  };
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const txt = (el, v) => { el.textContent = v == null ? '' : String(v); };
+  const msg = e => String((e && e.message) || e || 'Algo falló').replace(/^(Exception|Error):\s*/, '');
+  const run = (fn, ...a) => new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...a));
+  let tt = 0;
+  function toast(m) { const t = $('#toast'); txt(t, m); clearTimeout(tt); tt = setTimeout(() => txt(t, ''), 3500); }
+  function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
+  function setOut(el, cls, m) { el.className = 'out ' + cls; txt(el, m); }
+
+  async function call(fn, ...a) {
+    try { return await run(fn, token, ...a); }
+    catch (e) { if (msg(e) === 'SESION') { salir(true); throw new Error('Tu sesión terminó. Vuelve a entrar.'); } throw e; }
+  }
+
+  $('#fLogin').addEventListener('submit', async e => {
+    e.preventDefault();
+    const b = $('#lBtn'), err = $('#lErr');
+    b.disabled = true; txt(err, '');
+    try {
+      const r = await run('login', $('#lu').value, $('#lp').value);
+      token = r.token; ss.set(token); $('#lp').value = '';
+      await load();
+    } catch (x) { txt(err, msg(x)); }
+    b.disabled = false;
+  });
+
+  function salir(silent) {
+    if (token && !silent) run('logout', token).catch(() => {});
+    token = null; data = null; ss.set(null); show('vLogin');
+    if (silent) txt($('#lErr'), 'Tu sesión terminó. Vuelve a entrar.');
+  }
+  $('#bOut').addEventListener('click', () => salir(false));
+  $('#bRefresh').addEventListener('click', () => load().then(() => toast('Datos actualizados')));
+
+  async function load() {
+    try { data = await call('panel', sel); render(); show('vDash'); }
+    catch (e) { if (token) toast(msg(e)); }
+  }
+
+  function render() {
+    const d = data, admin = d.rol === 'admin';
+    const m = d.marca;
+    document.documentElement.style.setProperty('--brand', m ? m.color : '#0b2e52');
+    txt($('#dTitle'), m ? m.nombre : 'Todas las marcas');
+    txt($('#dWho'), d.usuario + (admin ? ' · organización' : ''));
+
+    const s = $('#selMarca');
+    s.hidden = !admin;
+    if (admin && !s.options.length) {
+      s.innerHTML = '<option value="">Todas las marcas</option>' + d.marcas.map(x => '<option value="' + esc(x.id) + '">' + esc(x.nombre) + '</option>').join('');
+    }
+    if (admin) s.value = sel;
+
+    txt($('#kReg'), d.totales.registros); txt($('#kUni'), d.totales.unicos);
+    txt($('#kWin'), d.totales.ganadores); txt($('#kDone'), d.totales.canjeados);
+
+    const showMarca = admin && !m;
+    $('#tPrem tbody').innerHTML = d.premios.map(p => '<tr>' +
+      '<td><b>' + esc(p.premio) + '</b>' + (showMarca ? ' <span class="pill">' + esc(p.marca) + '</span>' : '') + '</td>' +
+      '<td class="n"><input class="stock" type="number" inputmode="numeric" min="' + p.asignados + '" value="' + p.stock + '" data-fila="' + p.fila + '" aria-label="Stock de ' + esc(p.premio) + '"></td>' +
+      '<td class="n">' + p.asignados + '</td><td class="n">' + p.canjeados + '</td>' +
+      '<td class="n"><b>' + Math.max(0, p.stock - p.asignados) + '</b></td>' +
+      '<td>' + (p.desde ? esc(p.desde) : 'Todo el día') + '</td></tr>').join('') ||
+      '<tr><td colspan="6">Esta marca no tiene premios cargados en la hoja Premios.</td></tr>';
+
+    // QR
+    const qr = $('#qr');
+    qr.textContent = '';
+    $('#cQR').querySelector('.qrbox').hidden = !m;
+    $('#qrHint').hidden = !!m;
+    if (m) {
+      const url = WEB + '?marca=' + encodeURIComponent(m.id);
+      txt($('#qrUrl'), url);
+      $('#bScreen').href = WEB + 'pantalla.html?marca=' + encodeURIComponent(m.id);
+      $('#bPng').download = 'qr-' + m.id + '.png';
+      if (window.QRCode) {
+        new QRCode(qr, { text: url, width: 400, height: 400, colorDark: '#0b2e52', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+        setTimeout(() => { const c = qr.querySelector('canvas'); if (c) $('#bPng').href = c.toDataURL('image/png'); }, 60);
+      } else txt(qr, 'No se pudo cargar el generador de QR. Usa el enlace.');
+    }
+
+    // horas
+    const max = Math.max(1, ...d.porHora.map(h => h.n));
+    $('#hours').innerHTML = d.porHora.map(h => '<div><span>' + esc(h.h) + ':00</span><s style="width:' + (h.n / max * 100).toFixed(1) + '%"></s><em>' + h.n + '</em></div>').join('') ||
+      '<p class="hint" style="margin:0">Aún no hay registros. Aquí verás a qué horas se llena el stand.</p>';
+
+    // admin
+    $('#cResumen').hidden = !admin;
+    $('#cSorteo').hidden = !admin;
+    $('#thMarca').hidden = !showMarca;
+    if (admin) {
+      $('#tRes tbody').innerHTML = d.resumen.map(r => '<tr><td><span class="pill" style="background:' + esc(r.color) + ';color:#fff">' + esc(r.nombre) + '</span></td>' +
+        '<td class="n">' + r.registros + '</td><td class="n">' + r.ganadores + '</td><td class="n">' + r.canjeados + '</td><td class="n">' + r.restan + '</td></tr>').join('');
+      txt($('#sTxt'), d.sorteo.candidatos + ' personas tienen el pasaporte completo (' + d.sorteo.minimo + ' stands). Cada sorteo elige una distinta.');
+      $('#sList').innerHTML = d.sorteo.ganadores.map(g => '<li>' + esc(g) + '</li>').join('');
+    }
+    renderRegs();
+  }
+
+  function renderRegs() {
+    if (!data) return;
+    const q = $('#q').value.trim().toLowerCase();
+    const showMarca = data.rol === 'admin' && !data.marca;
+    const list = data.ultimos.filter(r => !q || (r.nombre + ' ' + r.apellidos + ' ' + r.email + ' ' + r.codigo).toLowerCase().indexOf(q) >= 0);
+    const vis = list.slice(0, 150);
+    $('#tReg tbody').innerHTML = vis.map(r => '<tr><td class="t">' + esc(r.fecha) + '</td>' +
+      (showMarca ? '<td>' + esc(r.marca) + '</td>' : '') +
+      '<td>' + esc(r.nombre + ' ' + r.apellidos) + '</td><td>' + esc(r.email) + '</td><td>' + esc(r.nivel) + '</td>' +
+      '<td>' + (r.codigo ? '<span class="pill ' + (r.canjeado ? 'done' : 'win') + '">' + esc(r.resultado) + (r.canjeado ? ' · entregado' : '') + '</span>' : '<span class="pill">Sin premio</span>') + '</td>' +
+      '<td><b>' + esc(r.codigo) + '</b></td></tr>').join('') ||
+      '<tr><td colspan="7">' + (q ? 'Nada coincide con la búsqueda.' : 'Todavía no hay registros.') + '</td></tr>';
+    txt($('#regMore'), list.length > vis.length ? 'Mostrando ' + vis.length + ' de ' + list.length + '. Descarga el CSV para verlos todos.' : '');
+  }
+  $('#q').addEventListener('input', renderRegs);
+
+  $('#selMarca').addEventListener('change', e => { sel = e.target.value; load(); });
+
+  $('#tPrem').addEventListener('change', async e => {
+    const i = e.target.closest('input.stock'); if (!i) return;
+    try { await call('ajustarStock', Number(i.dataset.fila), Number(i.value)); toast('Stock actualizado'); }
+    catch (x) { toast(msg(x)); }
+    load();
+  });
+
+  $('#fCanje').addEventListener('submit', async e => {
+    e.preventDefault();
+    const out = $('#cOut'), b = $('#cBtn');
+    b.disabled = true;
+    try {
+      const r = await call('canjear', $('#cCode').value);
+      if (r.ya) setOut(out, 'warn', 'Atención: ' + r.codigo + ' ya se entregó (' + r.cuando + (r.por ? ', ' + r.por : '') + '). ' + r.nombre + ' · ' + r.premio);
+      else { setOut(out, 'ok', 'Entregar: ' + r.premio + ' a ' + r.nombre + '. Marcado como entregado.'); $('#cCode').value = ''; }
+      load();
+    } catch (x) { setOut(out, 'bad', msg(x)); }
+    b.disabled = false;
+  });
+
+  async function csv() { return '﻿' + await call('exportar', sel); }
+  $('#bCsv').addEventListener('click', async () => {
+    try {
+      const blob = new Blob([await csv()], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'registros-' + (data.marca ? data.marca.id : 'todas') + '.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch (x) { toast(msg(x)); }
+  });
+  $('#bCsvCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText((await csv()).slice(1)); toast('CSV copiado: pégalo en Excel o Google Sheets'); }
+    catch (x) { toast('No se pudo copiar: ' + msg(x)); }
+  });
+  $('#bCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#qrUrl').textContent); toast('Enlace copiado'); }
+    catch (x) { toast('Selecciona el enlace y cópialo a mano'); }
+  });
+
+  $('#bSorteo').addEventListener('click', async () => {
+    const b = $('#bSorteo');
+    if (!armed) { armed = true; txt(b, 'Confirmar sorteo'); setTimeout(() => { armed = false; txt(b, 'Sortear ganador'); }, 5000); return; }
+    armed = false; txt(b, 'Sortear ganador'); b.disabled = true;
+    try {
+      const r = await call('sorteoFinal');
+      $('#sOut').innerHTML = '<p class="big">' + esc(r.nombre) + '</p><p class="hint">' + esc(r.email) + ' · elegido entre ' + r.candidatos + ' participantes</p>';
+      load();
+    } catch (x) { toast(msg(x)); }
+    b.disabled = false;
+  });
+
+  $('#fPass').addEventListener('submit', async e => {
+    e.preventDefault();
+    const out = $('#pOut');
+    try { await call('cambiarPassword', $('#pa').value, $('#pn').value); setOut(out, 'ok', 'Contraseña cambiada.'); $('#pa').value = ''; $('#pn').value = ''; }
+    catch (x) { setOut(out, 'bad', msg(x)); }
+  });
+
+  setInterval(() => {
+    if (!token || document.hidden) return;
+    const a = document.activeElement;
+    if (a && (a.closest('#tPrem') || a.id === 'cCode')) return;
+    load();
+  }, 30000);
+
+  token = ss.get();
+  if (token) load();
+}
+</script>
+</body>
+</html>
