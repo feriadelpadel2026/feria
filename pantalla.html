@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Feria del Padel 2026</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#13234a">
+<meta name="theme-color" content="#ce1126">
 <meta property="og:title" content="Feria del Padel 2026">
 <meta property="og:description" content="Sábado 12 de diciembre · Volea Escazú. Gira la ruleta en cada stand y gana premios de las mejores marcas.">
 <script>
@@ -39,8 +39,8 @@
    PICTURE: la ruleta grande en el móvil; en el panel, el QR y los números del stand.
    COLOUR & TYPE: azul pista, blanco línea, amarillo pelota; Barlow Condensed + Barlow.
    LAYOUT: una columna en el móvil; panel en tarjetas que se apilan bajo 760px. */
-:root{--court:#0b2e52;--court2:#0f3d6b;--line:rgba(255,255,255,.13);--ball:#dff23d;--ink:#0f1b2a;--mute:#5b6b7d;
-  --soft:#eef2f6;--edge:#dfe6ee;--brand:#0f3d6b;--brandInk:#fff;--ok:#0a7d43;--bad:#c62828}
+:root{--court:#ce1126;--court2:#a50d1e;--line:rgba(255,255,255,.22);--ball:#111111;--ink:#0f1b2a;--mute:#5b6b7d;
+  --soft:#eef2f6;--edge:#dfe6ee;--brand:#111111;--brandInk:#fff;--ok:#0a7d43;--bad:#c62828}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -100,7 +100,7 @@ body.jugador{background:var(--court);color:#fff;min-height:100vh}
 .hub{position:absolute;inset:0;margin:auto;width:22%;height:22%;border-radius:50%;background:#fff;display:grid;place-items:center;
   box-shadow:0 0 0 3px var(--brand),0 0 0 9px #1b1d22,0 0 0 11px #e9ecf2,0 6px 14px rgba(0,0,0,.35);color:var(--court);font-family:"Barlow Condensed";font-weight:800;font-size:clamp(14px,4vw,20px);text-align:center;line-height:1}
 .bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
-.bgShade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(11,46,82,.55),rgba(11,46,82,.8))}
+.bgShade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(206,17,38,.62),rgba(150,10,26,.86))}
 .bgv[hidden],.bgShade[hidden]{display:none}
 .jugador .wrap{position:relative;z-index:2}
 .wel{text-align:center;min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:center;padding:20px 0}
@@ -178,7 +178,7 @@ body.jugador{background:var(--court);color:#fff;min-height:100vh}
 .cd small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 .lockWrap{position:relative;margin:0 0 30px}
 .lockWrap .wheelWrap{margin-bottom:0}
-.lockWrap .hub{background:#13234a}
+.lockWrap .hub{background:#111}
 .lockBadge{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);z-index:3;background:var(--ball);color:var(--court);font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .comoP{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:1fr;gap:8px}
 .comoP li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;font-size:15px;font-weight:600}
@@ -273,6 +273,30 @@ body.pantalla{background:var(--court);color:#fff;min-height:100vh;margin:0}
 @media(max-width:800px){.scr{grid-template-columns:minmax(0,1fr)}}
 @media print{body.pantalla{background:#fff;color:#0b2e52}.feed{display:none}.scr{grid-template-columns:1fr;text-align:center;min-height:auto;padding:30px}
   .scr .sub,.evline{color:#0b2e52}.scr .qrBig{box-shadow:0 0 0 8px var(--brand)}}
+</style>
+
+<style>
+/* Tema rojo · letras blancas · detalles negros */
+.cta{background:#111;color:#fff}
+.cta:hover{background:#000}
+.crono li>b,.comoP b,.pasos b,.lockBadge{color:#fff}
+.crono:before{background:rgba(255,255,255,.35)}
+.welKick{color:#111}
+.kick{color:rgba(255,255,255,.9)}
+.cd div{background:rgba(0,0,0,.18)}
+.cd b{color:#fff}
+.cd small{color:rgba(255,255,255,.8)}
+.mprem li,.comoP li,.mcard,.pass,.feed{background:rgba(0,0,0,.18)}
+.mprem em{color:#fff}
+.pEsc{background:#111;border-color:#fff}
+.pEsc b{color:#fff}
+.pPant{background:#fff;color:#111}
+.stand.aqui{outline-color:#111}
+.spinner{border-color:rgba(255,255,255,.3);border-top-color:#111}
+.code{border-color:#111;color:#111}
+.feed li span{color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline-color:#111}
+.foot{color:rgba(255,255,255,.7)}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
