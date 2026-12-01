@@ -395,7 +395,7 @@ body.pantalla{background:var(--court);color:#fff;min-height:100vh;margin:0}
   const marcaId = app.dataset.marca;
   const promo = app.dataset.promo === '1';
   // Marcas con premios confirmados (respaldo si el servidor no lo indica)
-  const CONF = ['starvie'];
+  const CONF = ['starvie', 'joma'];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cv = $('#wheel'), cx = cv.getContext('2d');
   let ev = null, segs = [], ang = 0, raf = 0;
