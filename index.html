@@ -482,7 +482,21 @@ body.jugador::before{content:"";position:fixed;left:0;right:0;top:0;height:8px;z
     return a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : (a[0] || '');
   }
 
+  // Marcas de la feria (respaldo si el servidor aún no está al día)
+  const FUERA = ['nox', 'bullpadel', '4on'];
+  const EXTRA = [{ id: 'adidas', nombre: 'Adidas', color: '#000000' }];
+  function ajustarMarcas(d) {
+    d.marcas = (d.marcas || []).filter(m => FUERA.indexOf(m.id) < 0);
+    EXTRA.forEach(x => { if (!d.marcas.some(m => m.id === x.id)) d.marcas.push(Object.assign({}, x)); });
+    if (d.promo) {
+      d.promo = d.promo.filter(m => FUERA.indexOf(m.id) < 0);
+      EXTRA.forEach(x => { if (!d.promo.some(m => m.id === x.id)) d.promo.push(Object.assign({ logo: '', premios: [], pendiente: true }, x)); });
+    }
+    if (d.marca && FUERA.indexOf(d.marca.id) >= 0) d.marca = null;
+  }
+
   function init(d) {
+    ajustarMarcas(d);
     ev = d;
     txt($('#evNombre'), d.evento);
     txt($('#evInfo'), [d.fecha, d.lugar].filter(Boolean).join(' · '));
@@ -602,10 +616,10 @@ body.jugador::before{content:"";position:fixed;left:0;right:0;top:0;height:8px;z
   $('#wGo').addEventListener('click', () => { const v = $('#bgv'); v.pause(); v.hidden = true; $('#bgShade').hidden = true; show('sAgenda'); });
   $('#aGo').addEventListener('click', () => { show(promo ? 'sPromo' : 'sForm'); if (promo) { cancelAnimationFrame(raf); lento(); } });
   const PLANO = [
-    { t: 'Cancha 1', arriba: ['blackcrown', 'nox'], abajo: ['head', 'starvie'] },
+    { t: 'Cancha 1', arriba: ['blackcrown', 'adidas'], abajo: ['head', 'starvie'] },
     { t: 'Cancha 2', zona: 'exhib', centro: 'Partido de exhibición', sub: 'Sanyo Gutiérrez' },
     { t: '', zona: 'esc' },
-    { t: 'Cancha 3', arriba: ['babolat', 'bullpadel'], abajo: ['tecnifibre', 'joma', '4on'] }
+    { t: 'Cancha 3', arriba: ['babolat'], abajo: ['tecnifibre', 'joma'] }
   ];
   function mapa(d) {
     const box = $('#mapa'), byId = {};
