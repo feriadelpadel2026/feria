@@ -542,9 +542,16 @@ body.jugador::before{content:"";position:fixed;left:0;right:0;top:0;height:8px;z
     const hub = $('#hub'); hub.textContent = '';
     if (d.liga) { const im = new Image(); im.src = d.liga; im.alt = ''; hub.appendChild(im); }
     (d.promo || []).forEach(m => { if (typeof m.pendiente !== 'boolean' && CONF.indexOf(m.id) < 0) m.premios = []; });
-    const muestra = [];
-    (d.promo || []).forEach(m => m.premios.forEach(p => { if (muestra.indexOf(p.n) < 0 && muestra.length < 5) muestra.push(p.n); }));
-    buildSegs((muestra.length ? muestra : ['Pala', 'Camiseta', 'Gorra', 'Grip']).map(n => ({ n: n, agotado: false })));
+    // Ruleta de muestra: premios de todas las marcas confirmadas, sin casillas vacías
+    const muestra = [], comunes = ['grip', 'muñequera', 'munequera'];
+    (d.promo || []).forEach(m => m.premios.forEach(p => {
+      let t = String(p.n).trim();
+      if (t.indexOf(' ') < 0 && comunes.indexOf(t.toLowerCase()) < 0) t += ' ' + m.nombre;
+      if (muestra.indexOf(t) < 0 && muestra.length < 10) muestra.push(t);
+    }));
+    if (!muestra.length) muestra.push('Pala', 'Camiseta', 'Gorra', 'Grip');
+    buildSegs(muestra.map(n => ({ n: n, agotado: false })));
+    segs = muestra.map((t, i) => ({ t: t, win: true, c: (i === muestra.length - 1 && i % 7 === 0) ? 3 : i % 7, kind: i % 2 ? 'navy' : 'white' }));
     draw();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
     // Cuenta regresiva
