@@ -179,7 +179,10 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 <script>
 {
   const $ = s => document.querySelector(s);
-  const CATS = ['2ª', '3ª', '4ª', '5ª', '6ª'];
+  const CATS = ['2ª', '3ª', '4ª', '5ª'];
+  // Clubes de la Liga Interclub 2026 (respaldo si Config → clubes está vacío)
+  const CLUBES = ['+Padel', 'Art Padel', 'Concasa Padel', 'Distrito Conejo', 'Padel Arena', 'Padel Haus', 'Padel Zone',
+    'Puro Padel Aleste', 'Puro Padel Furati', 'Reserva', 'Volea Ciudad del Este', 'Volea Escazú', 'X3 Belén'];
   const q = new URLSearchParams(location.search);
   let precio = 5, asiste = null, inv = 0;
   const KEY = 'feria26_asistencia';
@@ -271,14 +274,15 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
       precio = Number(c.precio) || 0;
       $('#pTag').textContent = money(precio); $('#pTxt').textContent = money(precio);
       if (c.liga) { $('#liga').src = c.liga; $('#liga').hidden = false; }
-      const clubes = c.clubes || [];
+      const clubes = (c.clubes && c.clubes.length) ? c.clubes : CLUBES;
       if (clubes.length) {
         clubes.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n; $('#clubSel').appendChild(o); });
         $('#clubSel').hidden = false; $('#club').hidden = true;
       }
       const qc = (q.get('club') || '').trim();
       if (qc) {
-        const m = clubes.find(n => n.toLowerCase() === qc.toLowerCase());
+        const sin = v => v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9+]/g, '');
+        const m = clubes.find(n => sin(n) === sin(qc));
         if (m) $('#clubSel').value = m; else $('#club').value = qc;
       }
       setInv(0);
