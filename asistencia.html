@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Confirma tu asistencia · Feria del Padel 2026</title>
+<title>Confirma tu asistencia · La Fiesta del Padel · Liga Interclub 2026</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0d">
-<meta property="og:title" content="Confirma tu asistencia · Feria del Padel 2026">
+<meta property="og:title" content="Confirma tu asistencia · La Fiesta del Padel · Liga Interclub 2026">
 <meta property="og:description" content="Sábado 12 de diciembre · Volea Escazú. Entrada gratis con bebida de cortesía para jugadores de la Liga. Invitados $5.">
 <script>
 // Puente: la página vive fuera de Google y habla con Apps Script por su API JSON.
@@ -112,7 +112,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 
   <section id="sForm" class="screen" hidden>
     <img class="liga" id="liga" alt="Liga Interclub de Costa Rica" hidden>
-    <p class="kick">Jugadores de la Liga</p>
+    <p class="kick">La Fiesta del Padel · Liga Interclub 2026</p>
     <h1>Confirma tu asistencia</h1>
     <p class="when" id="when">Sábado 12 de diciembre · desde las 4:00 p.m. · Volea Escazú</p>
     <div class="tags">
@@ -131,7 +131,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
       </div>
       <p class="lbl" id="catL" style="margin:0 0 6px">Categoría</p>
       <div class="chips" role="radiogroup" aria-labelledby="catL" id="cats"></div>
-      <p class="lbl" style="margin:0 0 6px">¿Vienes a la feria?</p>
+      <p class="lbl" style="margin:0 0 6px">¿Vienes a la fiesta?</p>
       <div class="voy">
         <button type="button" class="si" id="bSi" aria-pressed="false">Sí, voy</button>
         <button type="button" id="bNo" aria-pressed="false">No podré ir</button>
@@ -162,7 +162,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
       <div class="res" id="res"></div>
       <div class="links">
         <a class="btn gold" id="cal" target="_blank" rel="noopener">Añadir a mi calendario</a>
-        <a class="btn line" href="https://feriadelpadel2026.github.io/feria/" target="_blank" rel="noopener">Ver la feria y los premios</a>
+        <a class="btn line" href="https://feriadelpadel2026.github.io/feria/" target="_blank" rel="noopener">Ver stands y premios</a>
         <button class="btn line" type="button" id="editar">Cambiar mi respuesta</button>
       </div>
     </div>
@@ -173,7 +173,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
     <p style="text-align:center" id="errTxt">Revisa tu conexión e inténtalo de nuevo.</p>
   </section>
 
-  <p class="foot">Feria del Padel 2026 · Ceremonia de premiación de la Liga Interclub · Volea Escazú</p>
+  <p class="foot">La Fiesta del Padel · Liga Interclub 2026 · Volea Escazú</p>
 </div>
 
 <script>
@@ -239,9 +239,9 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
       if (d.invitados) fila('A pagar en la entrada', money(d.total));
     }
     $('#cal').hidden = !d.asiste;
-    $('#cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Feria del Padel 2026 · Ceremonia Liga Interclub') +
+    $('#cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('La Fiesta del Padel · Liga Interclub 2026') +
       '&dates=20261212T220000Z/20261213T060000Z&location=' + encodeURIComponent('Volea Escazú, Costa Rica') +
-      '&details=' + encodeURIComponent('Feria del Padel, exhibición de Sanyo Gutiérrez y ceremonia de premiación de la Liga Interclub 2026. https://is.gd/feriadelpadel2026');
+      '&details=' + encodeURIComponent('Stands de marcas, exhibición de Sanyo Gutiérrez y ceremonia de premiación de la Liga Interclub 2026. https://is.gd/feriadelpadel2026');
     show('sOk'); window.scrollTo(0, 0);
   }
 
@@ -258,7 +258,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
     if (!d.nombre || !d.apellidos) return err('Escribe tu nombre y tus apellidos.');
     if (d.telefono.replace(/\D/g, '').length < 8) return err('Revisa tu número de WhatsApp.');
     if (!d.club) return err('Elige tu club.');
-    if (asiste === null) return err('Cuéntanos si vienes a la feria.');
+    if (asiste === null) return err('Cuéntanos si vienes a la fiesta.');
     err(''); const b = $('#go'); b.disabled = true; b.textContent = 'Enviando…';
     google.script.run
       .withSuccessHandler(r => { b.disabled = false; b.textContent = 'Confirmar'; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (x) {} listo(r, d); })
