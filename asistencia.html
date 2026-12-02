@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Confirma tu asistencia · Feria del Padel 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<meta property="og:title" content="Confirma tu asistencia · Feria del Padel 2026">
+<meta property="og:description" content="Sábado 12 de diciembre · Volea Escazú. Entrada gratis para jugadores de la Liga. Invitados $5.">
+<script>
+// Puente: la página vive fuera de Google y habla con Apps Script por su API JSON.
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbwkk3zo0yavWLoektsBCOvCFVWp6XISPHTYYReiTYn5uhiq8i1CI4m5vRBt3vf3Krx-RQ/exec';
+  function mk(ok, ko) {
+    return new Proxy({}, { get: function (_, k) {
+      if (k === 'withSuccessHandler') return function (h) { return mk(h, ko); };
+      if (k === 'withFailureHandler') return function (h) { return mk(ok, h); };
+      return function () {
+        var args = Array.prototype.slice.call(arguments);
+        var seguro = ['registrar', 'canjear', 'ajustarStock', 'sorteoFinal', 'cambiarPassword', 'login'].indexOf(k) < 0;
+        var intento = function (n) {
+          fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: k, args: args }), credentials: 'omit' })
+            .then(function (r) { return r.json(); })
+            .then(function (o) { if (o.ok) { ok && ok(o.r); } else { ko && ko(new Error(o.e)); } })
+            .catch(function () { if (n > 0 && seguro) setTimeout(function () { intento(n - 1); }, 800); else ko && ko(new Error('Sin conexión. Revisa tu internet e inténtalo de nuevo.')); });
+        };
+        intento(2);
+      };
+    } });
+  }
+  window.google = { script: { run: mk() } };
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* Confirmación de asistencia · negro, dorado y bandera de Costa Rica */
+:root{--bg:#0b0b0d;--card:#ffffff;--ink:#14161a;--mute:#5b6370;--gold:#d4af37;--gold-txt:#e6c25c;--blue:#002b7f;--red:#ce1126;--edge:#d5dbe3;--ok:#0a7d43;--bad:#c62828}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:#fff;font:16px/1.5 Barlow,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;min-height:100svh}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:8px;z-index:5;
+  background:linear-gradient(180deg,var(--blue) 0 16.6%,#fff 16.6% 33.3%,var(--red) 33.3% 66.6%,#fff 66.6% 83.3%,var(--blue) 83.3%)}
+.wrap{max-width:520px;margin:0 auto;padding:30px 18px 24px;min-height:100svh;display:flex;flex-direction:column}
+.liga{width:150px;margin:6px auto 22px;display:block}
+.kick{font-family:Montserrat,sans-serif;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-txt);margin:0 0 6px;text-align:center}
+h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(30px,8.6vw,42px);line-height:1.05;margin:0 0 10px;text-align:center;text-wrap:balance}
+.when{text-align:center;color:rgba(255,255,255,.82);font-size:16px;margin:0 0 20px}
+.tags{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 22px}
+.tag{background:rgba(255,255,255,.07);border-radius:14px;padding:12px 12px 10px;text-align:center}
+.tag b{display:block;font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;line-height:1.1;color:var(--gold-txt)}
+.tag span{font-size:13px;color:rgba(255,255,255,.75)}
+.card{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;box-shadow:0 22px 50px rgba(0,0,0,.4)}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label,.lbl{font-weight:600;font-size:15px}
+.inp{min-height:50px;padding:0 14px;border:1.5px solid #c9d3de;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:16px;width:100%}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#5b6370 50%),linear-gradient(135deg,#5b6370 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px;background-repeat:no-repeat}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0}
+.chip span{display:inline-flex;min-height:44px;align-items:center;padding:0 16px;border-radius:999px;border:1.5px solid #c9d3de;font-weight:600;font-size:15px;cursor:pointer}
+.chip input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chip input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.voy{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 16px}
+.voy button{min-height:58px;border-radius:14px;border:2px solid #c9d3de;background:#fff;font:inherit;font-weight:700;font-size:17px;color:var(--ink);cursor:pointer}
+.voy button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.voy button.si[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
+.inv{background:#f4f6f9;border-radius:14px;padding:14px;margin:0 0 6px}
+.inv p{margin:0 0 10px;font-size:15px;color:var(--mute)}
+.inv p b{color:var(--ink)}
+.step{display:flex;align-items:center;gap:14px}
+.step button{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:26px;font-weight:700;cursor:pointer;line-height:1}
+.step button:disabled{opacity:.3;cursor:default}
+.step output{font-family:Montserrat,sans-serif;font-weight:800;font-size:30px;min-width:40px;text-align:center}
+.step .tot{margin-left:auto;text-align:right;font-size:14px;color:var(--mute)}
+.step .tot b{display:block;font-family:Montserrat,sans-serif;font-size:24px;color:var(--ink)}
+.gratis{display:flex;gap:10px;align-items:center;background:#e3f5ea;color:var(--ok);font-weight:700;border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:15px}
+.err{color:var(--bad);font-weight:600;font-size:15px;min-height:1.4em;margin:8px 0 6px}
+.cta{width:100%;min-height:58px;border:0;border-radius:14px;background:var(--gold);color:#0b0b0d;font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:800;cursor:pointer}
+.cta[disabled]{opacity:.6;cursor:wait}
+.fine{font-size:12px;color:var(--mute);margin:12px 0 0;text-align:center;line-height:1.4}
+.btn,.cta,.voy button,.step button,.inp{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ok{text-align:center;padding:10px 0}
+.ok .big{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(32px,9vw,44px);line-height:1.05;margin:6px 0 12px}
+.ok p{color:rgba(255,255,255,.86);font-size:17px;margin:0 0 8px}
+.res{background:rgba(255,255,255,.07);border-radius:16px;padding:14px 16px;text-align:left;margin:18px 0}
+.res div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.res div:last-child{border-bottom:0}
+.res span{color:rgba(255,255,255,.7)}
+.res b{text-align:right}
+.links{display:grid;gap:10px;margin-top:8px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font-weight:700;text-decoration:none;font-size:17px}
+.btn.gold{background:var(--gold);color:#0b0b0d}
+.btn.line{border:1.5px solid rgba(255,255,255,.4);color:#fff;background:none;font:inherit;font-weight:700;cursor:pointer}
+.foot{margin-top:auto;padding-top:22px;font-size:11px;line-height:1.4;color:rgba(255,255,255,.5);text-align:center}
+.spin{width:42px;height:42px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:var(--gold);animation:sp 1s linear infinite;margin:60px auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.screen{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}.spin{animation-duration:3s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="sLoad" class="screen">
+    <div class="spin" aria-hidden="true"></div>
+    <p style="text-align:center">Cargando…</p>
+  </section>
+
+  <section id="sForm" class="screen" hidden>
+    <img class="liga" id="liga" alt="Liga Interclub de Costa Rica" hidden>
+    <p class="kick">Jugadores de la Liga</p>
+    <h1>Confirma tu asistencia</h1>
+    <p class="when" id="when">Sábado 12 de diciembre · desde las 4:00 p.m. · Volea Escazú</p>
+    <div class="tags">
+      <div class="tag"><b>Gratis</b><span>para jugadores de la Liga</span></div>
+      <div class="tag"><b id="pTag">$5</b><span>por cada invitado</span></div>
+    </div>
+    <form class="card" id="f" novalidate>
+      <div class="row2">
+        <div class="field"><label for="nombre">Nombre</label><input class="inp" id="nombre" autocomplete="given-name" required></div>
+        <div class="field"><label for="apellidos">Apellidos</label><input class="inp" id="apellidos" autocomplete="family-name" required></div>
+      </div>
+      <div class="field"><label for="tel">WhatsApp</label><input class="inp" id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="8888 8888" required></div>
+      <div class="field"><label for="club">Club</label>
+        <select class="inp" id="clubSel" hidden><option value="">Elige tu club</option></select>
+        <input class="inp" id="club" autocomplete="organization" placeholder="Nombre de tu club">
+      </div>
+      <p class="lbl" id="catL" style="margin:0 0 6px">Categoría</p>
+      <div class="chips" role="radiogroup" aria-labelledby="catL" id="cats"></div>
+      <p class="lbl" style="margin:0 0 6px">¿Vienes a la feria?</p>
+      <div class="voy">
+        <button type="button" class="si" id="bSi" aria-pressed="false">Sí, voy</button>
+        <button type="button" id="bNo" aria-pressed="false">No podré ir</button>
+      </div>
+      <div id="invBox" hidden>
+        <div class="gratis">✓ Tu entrada es gratis</div>
+        <div class="inv">
+          <p>¿Vienes con invitados? Cada invitado paga <b id="pTxt">$5</b> en la entrada.</p>
+          <div class="step">
+            <button type="button" id="menos" aria-label="Quitar un invitado">−</button>
+            <output id="n" aria-live="polite">0</output>
+            <button type="button" id="mas" aria-label="Añadir un invitado">+</button>
+            <div class="tot">Total invitados<b id="tot">$0</b></div>
+          </div>
+        </div>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="cta" id="go" type="submit">Confirmar</button>
+      <p class="fine">Organiza Liga Interclub de Costa Rica. Usamos tus datos solo para organizar el evento, conforme a la Ley 8968.</p>
+    </form>
+  </section>
+
+  <section id="sOk" class="screen" hidden>
+    <div class="ok">
+      <p class="kick" id="okKick">Asistencia confirmada</p>
+      <p class="big" id="okTit">¡Te esperamos!</p>
+      <p id="okTxt"></p>
+      <div class="res" id="res"></div>
+      <div class="links">
+        <a class="btn gold" id="cal" target="_blank" rel="noopener">Añadir a mi calendario</a>
+        <a class="btn line" href="https://feriadelpadel2026.github.io/feria/" target="_blank" rel="noopener">Ver la feria y los premios</a>
+        <button class="btn line" type="button" id="editar">Cambiar mi respuesta</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="sErr" class="screen" hidden>
+    <p class="big" style="font-family:Montserrat,sans-serif;font-weight:800;font-size:28px;text-align:center;margin-top:60px">No se pudo cargar</p>
+    <p style="text-align:center" id="errTxt">Revisa tu conexión e inténtalo de nuevo.</p>
+  </section>
+
+  <p class="foot">Feria del Padel 2026 · Ceremonia de premiación de la Liga Interclub · Volea Escazú</p>
+</div>
+
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const CATS = ['2ª', '3ª', '4ª', '5ª', '6ª'];
+  const q = new URLSearchParams(location.search);
+  let precio = 5, asiste = null, inv = 0;
+  const KEY = 'feria26_asistencia';
+  const show = id => ['sLoad', 'sForm', 'sOk', 'sErr'].forEach(s => { $('#' + s).hidden = s !== id; });
+  const money = v => '$' + (Math.round(v * 100) / 100).toLocaleString('es-CR');
+  const msg = e => (e && e.message) ? e.message : String(e || 'Algo salió mal. Inténtalo de nuevo.');
+
+  CATS.forEach((c, i) => {
+    const l = document.createElement('label'); l.className = 'chip';
+    l.innerHTML = '<input type="radio" name="cat"><span></span>';
+    l.querySelector('input').value = c; l.querySelector('span').textContent = c + ' categoría';
+    $('#cats').appendChild(l);
+  });
+
+  function setAsiste(v) {
+    asiste = v;
+    $('#bSi').setAttribute('aria-pressed', String(v === true));
+    $('#bNo').setAttribute('aria-pressed', String(v === false));
+    $('#invBox').hidden = v !== true;
+  }
+  function setInv(v) {
+    inv = Math.max(0, Math.min(10, v));
+    $('#n').textContent = inv;
+    $('#tot').textContent = money(inv * precio);
+    $('#menos').disabled = inv === 0; $('#mas').disabled = inv === 10;
+  }
+  $('#bSi').addEventListener('click', () => setAsiste(true));
+  $('#bNo').addEventListener('click', () => setAsiste(false));
+  $('#menos').addEventListener('click', () => setInv(inv - 1));
+  $('#mas').addEventListener('click', () => setInv(inv + 1));
+
+  function club() { return $('#clubSel').hidden ? $('#club').value.trim() : $('#clubSel').value; }
+
+  function guardado() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function rellenar(g) {
+    if (!g) return;
+    $('#nombre').value = g.nombre || ''; $('#apellidos').value = g.apellidos || ''; $('#tel').value = g.telefono || '';
+    if (g.club) { if (!$('#clubSel').hidden) $('#clubSel').value = g.club; $('#club').value = g.club; }
+    const r = [...document.querySelectorAll('input[name=cat]')].find(x => x.value === g.categoria); if (r) r.checked = true;
+    if (typeof g.asiste === 'boolean') setAsiste(g.asiste);
+    setInv(g.invitados || 0);
+  }
+
+  function listo(d, envio) {
+    $('#okKick').textContent = d.actualizado ? 'Respuesta actualizada' : 'Asistencia confirmada';
+    $('#okTit').textContent = d.asiste ? '¡Te esperamos, ' + d.nombre + '!' : '¡Gracias, ' + d.nombre + '!';
+    $('#okTxt').textContent = d.asiste ? 'Sábado 12 de diciembre desde las 4:00 p.m. en Volea Escazú.' : 'Te echaremos de menos. Si cambias de idea, puedes confirmar aquí mismo.';
+    const res = $('#res'); res.textContent = '';
+    const fila = (a, b) => { const r = document.createElement('div'); const s = document.createElement('span'); s.textContent = a; const v = document.createElement('b'); v.textContent = b; r.append(s, v); res.appendChild(r); };
+    fila('Jugador', envio.nombre + ' ' + envio.apellidos);
+    fila('Club', envio.club);
+    fila('Asistencia', d.asiste ? 'Sí' : 'No');
+    if (d.asiste) {
+      fila('Tu entrada', 'Gratis');
+      fila('Invitados', d.invitados ? d.invitados + ' × ' + money(d.precio) : 'Ninguno');
+      if (d.invitados) fila('A pagar en la entrada', money(d.total));
+    }
+    $('#cal').hidden = !d.asiste;
+    $('#cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Feria del Padel 2026 · Ceremonia Liga Interclub') +
+      '&dates=20261212T220000Z/20261213T060000Z&location=' + encodeURIComponent('Volea Escazú, Costa Rica') +
+      '&details=' + encodeURIComponent('Feria del Padel, exhibición de Sanyo Gutiérrez y ceremonia de premiación de la Liga Interclub 2026. https://is.gd/feriadelpadel2026');
+    show('sOk'); window.scrollTo(0, 0);
+  }
+
+  $('#f').addEventListener('input', () => { $('#err').textContent = ''; });
+  $('#f').addEventListener('click', e => { if (e.target.closest('button,input')) $('#err').textContent = ''; });
+  $('#editar').addEventListener('click', () => { rellenar(guardado()); show('sForm'); });
+
+  $('#f').addEventListener('submit', e => {
+    e.preventDefault();
+    const cat = document.querySelector('input[name=cat]:checked');
+    const d = { nombre: $('#nombre').value.trim(), apellidos: $('#apellidos').value.trim(), telefono: $('#tel').value.trim(),
+      club: club(), categoria: cat ? cat.value : '', asiste: asiste, invitados: asiste ? inv : 0 };
+    const err = t => { $('#err').textContent = t; };
+    if (!d.nombre || !d.apellidos) return err('Escribe tu nombre y tus apellidos.');
+    if (d.telefono.replace(/\D/g, '').length < 8) return err('Revisa tu número de WhatsApp.');
+    if (!d.club) return err('Elige tu club.');
+    if (asiste === null) return err('Cuéntanos si vienes a la feria.');
+    err(''); const b = $('#go'); b.disabled = true; b.textContent = 'Enviando…';
+    google.script.run
+      .withSuccessHandler(r => { b.disabled = false; b.textContent = 'Confirmar'; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (x) {} listo(r, d); })
+      .withFailureHandler(x => { b.disabled = false; b.textContent = 'Confirmar'; err(msg(x)); })
+      .confirmarAsistencia(d);
+  });
+
+  google.script.run
+    .withSuccessHandler(c => {
+      precio = Number(c.precio) || 0;
+      $('#pTag').textContent = money(precio); $('#pTxt').textContent = money(precio);
+      if (c.liga) { $('#liga').src = c.liga; $('#liga').hidden = false; }
+      const clubes = c.clubes || [];
+      if (clubes.length) {
+        clubes.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n; $('#clubSel').appendChild(o); });
+        $('#clubSel').hidden = false; $('#club').hidden = true;
+      }
+      const qc = (q.get('club') || '').trim();
+      if (qc) {
+        const m = clubes.find(n => n.toLowerCase() === qc.toLowerCase());
+        if (m) $('#clubSel').value = m; else $('#club').value = qc;
+      }
+      setInv(0);
+      const g = guardado();
+      if (g) rellenar(g);
+      show('sForm');
+    })
+    .withFailureHandler(e => { $('#errTxt').textContent = msg(e); show('sErr'); })
+    .getAsistencia();
+}
+</script>
+</body>
+</html>
