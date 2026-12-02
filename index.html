@@ -304,6 +304,9 @@ body.jugador::before{content:"";position:fixed;left:0;right:0;top:0;height:8px;z
 .chip input:checked+span{background:var(--cr-blue);border-color:var(--cr-blue)}
 .check input{accent-color:var(--gold)}
 .foot{color:rgba(255,255,255,.55)}
+.mprem li.g{flex-wrap:wrap;row-gap:2px}
+.mprem .gan{flex-basis:100%;font-size:12px;font-weight:600;color:var(--gold-txt);padding-left:2px}
+.mprem li.f .gan{padding-left:40px}
 </style>
 
 </head>
@@ -583,6 +586,12 @@ body.jugador::before{content:"";position:fixed;left:0;right:0;top:0;height:8px;z
         if (p.foto) { const im = new Image(); im.src = p.foto; im.alt = ''; li.appendChild(im); }
         li.appendChild(el('span', '', p.n));
         li.appendChild(el('em', '', '×' + p.stock));
+        const g = p.ganadores || [];
+        if (g.length) {
+          li.classList.add('g');
+          const extra = g.length > 3 ? ' y ' + (g.length - 3) + ' más' : '';
+          li.appendChild(el('small', 'gan', (g.length > 1 ? 'Ganadores: ' : 'Ganador: ') + g.slice(0, 3).join(', ') + extra));
+        }
         ul.appendChild(li);
       });
       if (!m.premios.length) ul.appendChild(el('li', 'pend', 'Premios por confirmar'));
