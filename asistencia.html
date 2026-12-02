@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0d">
 <meta property="og:title" content="Confirma tu asistencia · Feria del Padel 2026">
-<meta property="og:description" content="Sábado 12 de diciembre · Volea Escazú. Entrada gratis para jugadores de la Liga. Invitados $5.">
+<meta property="og:description" content="Sábado 12 de diciembre · Volea Escazú. Entrada gratis con bebida de cortesía para jugadores de la Liga. Invitados $5.">
 <script>
 // Puente: la página vive fuera de Google y habla con Apps Script por su API JSON.
 (function () {
@@ -76,7 +76,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .step output{font-family:Montserrat,sans-serif;font-weight:800;font-size:30px;min-width:40px;text-align:center}
 .step .tot{margin-left:auto;text-align:right;font-size:14px;color:var(--mute)}
 .step .tot b{display:block;font-family:Montserrat,sans-serif;font-size:24px;color:var(--ink)}
-.gratis{display:flex;gap:10px;align-items:center;background:#e3f5ea;color:var(--ok);font-weight:700;border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:15px}
+.gratis{display:flex;gap:10px;align-items:flex-start;line-height:1.35;background:#e3f5ea;color:var(--ok);font-weight:700;border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:15px}
 .err{color:var(--bad);font-weight:600;font-size:15px;min-height:1.4em;margin:8px 0 6px}
 .cta{width:100%;min-height:58px;border:0;border-radius:14px;background:var(--gold);color:#0b0b0d;font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:800;cursor:pointer}
 .cta[disabled]{opacity:.6;cursor:wait}
@@ -116,7 +116,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
     <h1>Confirma tu asistencia</h1>
     <p class="when" id="when">Sábado 12 de diciembre · desde las 4:00 p.m. · Volea Escazú</p>
     <div class="tags">
-      <div class="tag"><b>Gratis</b><span>para jugadores de la Liga</span></div>
+      <div class="tag"><b>Gratis</b><span>para jugadores de la Liga, con bebida de cortesía 🍺</span></div>
       <div class="tag"><b id="pTag">$5</b><span>por cada invitado</span></div>
     </div>
     <form class="card" id="f" novalidate>
@@ -137,7 +137,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
         <button type="button" id="bNo" aria-pressed="false">No podré ir</button>
       </div>
       <div id="invBox" hidden>
-        <div class="gratis">✓ Tu entrada es gratis</div>
+        <div class="gratis">✓ Tu entrada es gratis e incluye una bebida de cortesía: cerveza o tinto de verano</div>
         <div class="inv">
           <p>¿Vienes con invitados? Cada invitado paga <b id="pTxt">$5</b> en la entrada.</p>
           <div class="step">
@@ -233,7 +233,8 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
     fila('Club', envio.club);
     fila('Asistencia', d.asiste ? 'Sí' : 'No');
     if (d.asiste) {
-      fila('Tu entrada', 'Gratis');
+      fila('Tu entrada', 'Gratis + bebida de cortesía');
+      fila('Tu bebida', 'Cerveza o tinto de verano');
       fila('Invitados', d.invitados ? d.invitados + ' × ' + money(d.precio) : 'Ninguno');
       if (d.invitados) fila('A pagar en la entrada', money(d.total));
     }
