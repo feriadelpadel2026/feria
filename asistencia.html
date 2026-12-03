@@ -76,6 +76,8 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .step output{font-family:Montserrat,sans-serif;font-weight:800;font-size:30px;min-width:40px;text-align:center}
 .step .tot{margin-left:auto;text-align:right;font-size:14px;color:var(--mute)}
 .step .tot b{display:block;font-family:Montserrat,sans-serif;font-size:24px;color:var(--ink)}
+.nota,.inv p.nota{margin:8px 0 0;font-size:14px;font-weight:600;line-height:1.35;color:#8a5a00;background:#fff4dc;border-radius:10px;padding:8px 10px}
+.inv p.nota{margin:-4px 0 12px}
 .gratis{display:flex;gap:10px;align-items:flex-start;line-height:1.35;background:#e3f5ea;color:var(--ok);font-weight:700;border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:15px}
 .err{color:var(--bad);font-weight:600;font-size:15px;min-height:1.4em;margin:8px 0 6px}
 .cta{width:100%;min-height:58px;border:0;border-radius:14px;background:var(--gold);color:#0b0b0d;font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:800;cursor:pointer}
@@ -117,7 +119,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
     <p class="when" id="when">Sábado 12 de diciembre · desde las 4:00 p.m. · Volea Escazú</p>
     <div class="tags">
       <div class="tag"><b>Gratis</b><span>para jugadores de la Liga, con bebida de cortesía 🍺</span></div>
-      <div class="tag"><b id="pTag">$5</b><span>por cada invitado</span></div>
+      <div class="tag"><b id="pTag">$5</b><span>por cada invitado, a pagar en la puerta antes de entrar</span></div>
     </div>
     <form class="card" id="f" novalidate>
       <div class="row2">
@@ -139,7 +141,8 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
       <div id="invBox" hidden>
         <div class="gratis">✓ Tu entrada es gratis e incluye una bebida de cortesía: cerveza o tinto de verano</div>
         <div class="inv">
-          <p>¿Vienes con invitados? Cada invitado paga <b id="pTxt">$5</b> en la entrada.</p>
+          <p>¿Vienes con invitados? Cada invitado paga <b id="pTxt">$5</b>.</p>
+          <p class="nota">💵 El pago de los invitados se hace en la puerta, antes de entrar.</p>
           <div class="step">
             <button type="button" id="menos" aria-label="Quitar un invitado">−</button>
             <output id="n" aria-live="polite">0</output>
@@ -239,8 +242,11 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
       fila('Tu entrada', 'Gratis + bebida de cortesía');
       fila('Tu bebida', 'Cerveza o tinto de verano');
       fila('Invitados', d.invitados ? d.invitados + ' × ' + money(d.precio) : 'Ninguno');
-      if (d.invitados) fila('A pagar en la entrada', money(d.total));
+      if (d.invitados) fila('A pagar en la puerta', money(d.total));
     }
+    let nota = $('#notaPago'); if (!nota) { nota = document.createElement('p'); nota.id = 'notaPago'; nota.className = 'nota'; res.after(nota); }
+    nota.textContent = '💵 El pago de tus invitados se hace en la puerta, antes de entrar.';
+    nota.hidden = !(d.asiste && d.invitados);
     $('#cal').hidden = !d.asiste;
     $('#cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('La Fiesta del Padel · Liga Interclub 2026') +
       '&dates=20261212T220000Z/20261213T060000Z&location=' + encodeURIComponent('Volea Escazú, Costa Rica') +
