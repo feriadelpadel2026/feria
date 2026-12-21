@@ -116,7 +116,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
     <img class="liga" id="liga" alt="Liga Interclub de Costa Rica" hidden>
     <p class="kick">La Fiesta del Padel · Liga Interclub 2026</p>
     <h1>Confirma tu asistencia</h1>
-    <p class="when" id="when">Sábado 12 de diciembre · desde las 4:00 p.m. · Volea Escazú</p>
+    <p class="when" id="when">Sábado 23 de enero de 2027 · desde las 4:00 p.m. · Volea Escazú</p>
     <div class="tags">
       <div class="tag"><b>Gratis</b><span>para jugadores de la Liga, con bebida de cortesía 🍺</span></div>
       <div class="tag"><b id="pTag">$5</b><span>por cada invitado, a pagar en la puerta antes de entrar</span></div>
@@ -188,7 +188,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
     'Puro Padel Aleste', 'Puro Padel Furati', 'Reserva', 'Volea Ciudad del Este', 'Volea Escazú', 'X3 Belén'];
   const q = new URLSearchParams(location.search);
   let precio = 5, asiste = null, inv = 0;
-  const KEY = 'feria26_asistencia';
+  const KEY = 'fiesta_ene27_asistencia';
   const show = id => ['sLoad', 'sForm', 'sOk', 'sErr'].forEach(s => { $('#' + s).hidden = s !== id; });
   const money = v => '$' + (Math.round(v * 100) / 100).toLocaleString('es-CR');
   const msg = e => (e && e.message) ? e.message : String(e || 'Algo salió mal. Inténtalo de nuevo.');
@@ -232,7 +232,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
   function listo(d, envio) {
     $('#okKick').textContent = d.actualizado ? 'Respuesta actualizada' : 'Asistencia confirmada';
     $('#okTit').textContent = d.asiste ? '¡Te esperamos, ' + d.nombre + '!' : '¡Gracias, ' + d.nombre + '!';
-    $('#okTxt').textContent = d.asiste ? 'Sábado 12 de diciembre desde las 4:00 p.m. en Volea Escazú.' : 'Te echaremos de menos. Si cambias de idea, puedes confirmar aquí mismo.';
+    $('#okTxt').textContent = d.asiste ? 'Sábado 23 de enero de 2027 desde las 4:00 p.m. en Volea Escazú.' : 'Te echaremos de menos. Si cambias de idea, puedes confirmar aquí mismo.';
     const res = $('#res'); res.textContent = '';
     const fila = (a, b) => { const r = document.createElement('div'); const s = document.createElement('span'); s.textContent = a; const v = document.createElement('b'); v.textContent = b; r.append(s, v); res.appendChild(r); };
     fila('Jugador', envio.nombre + ' ' + envio.apellidos);
@@ -249,7 +249,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
     nota.hidden = !(d.asiste && d.invitados);
     $('#cal').hidden = !d.asiste;
     $('#cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('La Fiesta del Padel · Liga Interclub 2026') +
-      '&dates=20261212T220000Z/20261213T060000Z&location=' + encodeURIComponent('Volea Escazú, Costa Rica') +
+      '&dates=20270123T220000Z/20270124T060000Z&location=' + encodeURIComponent('Volea Escazú, Costa Rica') +
       '&details=' + encodeURIComponent('Stands de marcas, exhibición de Sanyo Gutiérrez y ceremonia de premiación de la Liga Interclub 2026. https://is.gd/feriadelpadel2026');
     show('sOk'); window.scrollTo(0, 0);
   }
