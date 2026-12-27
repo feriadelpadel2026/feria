@@ -36,7 +36,7 @@ window.LIGA = {
 
   // Calendario nacional 2027 (fechas de la presentación de temporada, 22 dic 2026)
   calendario: [
-    { f: '2027-01-23', t: 'La Fiesta del Padel', s: 'Premiación 2026, Feria del Padel, exhibición de Sanyo Gutiérrez y presentación de la temporada 2027 · Volea Escazú, 4:00 p.m.', tipo: 'evento', url: 'fiesta.html' },
+    { f: '2027-01-23', t: 'La Fiesta del Padel', s: 'Premiación 2026, Feria del Padel, exhibición de Sanyo Gutiérrez y presentación de la temporada 2027 · Volea Escazú, 4:00 p.m.', tipo: 'evento', url: '/fiesta/' },
     { f: '2027-02-10', fin: '2027-02-13', t: 'Curso de árbitros', s: '20 plazas · Colegio de Árbitros de la Liga', tipo: 'formacion' },
     { f: '2027-03-20', t: 'Liga · Jornada 1', tipo: 'liga' },
     { f: '2027-04-17', t: 'Liga · Jornada 2', tipo: 'liga' },

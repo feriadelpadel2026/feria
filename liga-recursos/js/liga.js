@@ -23,7 +23,8 @@
   else if ($('#liNext')) $('#liNext').remove();
 
   // Menú: marca la página actual
-  { const pg = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
+  { let pg = (location.pathname.split('/').filter(Boolean).pop() || 'index').replace('.html', '');
+    pg = { inicio: 'index', 'normativa-liga': 'liga', 'normativa-series': 'series' }[pg] || pg;
     document.querySelectorAll('.li-menu a[data-p]').forEach(a => { if (a.dataset.p === pg) a.classList.add('on'); }); }
 
   // Fiesta del Padel: cuenta atrás y calendario
@@ -69,6 +70,9 @@
     box.innerHTML = list.map(c => `<div class="li-club" data-n="${esc(c.n)}"><span class="li-ini" style="background:${col[c.d]}">${c.logo ? `<img src="${c.logo}" alt="">` : esc(ini(c.n))}</span><div><b>${esc(c.n)}${c.camp ? ' 🏆' : ''}</b><small>${divN[c.d]} · ${esc(c.u)}</small></div></div>`).join('');
     box.onclick = e => { const el = e.target.closest('.li-club'); if (el) ver(L.clubes.find(c => c.n === el.dataset.n)); };
     if (list[0]) ver(list[0]);
+    const f = $('#liCFilt'); if (!f) return;
+    if (!$('#liCInfo')) f.insertAdjacentHTML('afterend', '<div class="li-cinfo" id="liCInfo"></div>');
+    $('#liCInfo').innerHTML = L.divisiones.filter(v => d === 'todo' || v.id === d).map(v => `<span style="--c:${col[v.id]}"><b>${v.nombre}</b> · ${v.rango.replace(/^De/, 'de')} · ${L.clubes.filter(c => c.d === v.id).length} clubes</span>`).join('');
   }
   if ($('#liCFilt')) $('#liCFilt').addEventListener('click', e => { const d = e.target.dataset.d; if (!d) return; document.querySelectorAll('#liCFilt button').forEach(b => b.classList.toggle('on', b.dataset.d === d)); clubs(d); });
   clubs('todo');
