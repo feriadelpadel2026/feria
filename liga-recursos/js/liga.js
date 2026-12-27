@@ -38,7 +38,7 @@
   })();
 
   // Divisiones
-  if ($('#liDivs')) $('#liDivs').innerHTML = L.divisiones.map(v => `<div class="li-card li-div"><span class="li-tag">${v.nivel}</span><h3>${v.nombre}</h3><p class="cats">Categorías ${v.cats} · femenino y masculino</p><p>${v.txt}</p><ul>${L.clubes.filter(c => c.d === v.id).map(c => `<li>${esc(c.n)}${c.camp ? ' 🏆' : ''}</li>`).join('')}</ul></div>`).join('');
+  if ($('#liDivs')) $('#liDivs').innerHTML = L.divisiones.map(v => `<div class="li-card li-div"><span class="li-tag">${v.nivel}</span><h3>${v.nombre}</h3><p class="cats"><b>${v.rango}</b><span>Femenino y masculino</span></p><p>${v.txt}</p><ul>${L.clubes.filter(c => c.d === v.id).map(c => `<li>${esc(c.n)}${c.camp ? ' 🏆' : ''}</li>`).join('')}</ul></div>`).join('');
 
   // Calendario
   function cal(f) {
@@ -53,8 +53,8 @@
   cal('todo');
 
   // Clubes y mapa
-  const col = { 'DAVIBANK': '#071634', 'VIVE+': '#ce1126', 'Oeste': '#0f7a4f' };
-  const divN = { 'DAVIBANK': 'Liga DAVIBANK', 'VIVE+': 'Liga VIVE+', 'Oeste': 'División Oeste' };
+  const col = { 'Primera': '#071634', 'Segunda': '#ce1126', 'Oeste': '#0f7a4f' };
+  const divN = { 'Primera': 'Primera División', 'Segunda': 'Segunda División', 'Oeste': 'División Oeste' };
   function ver(c) {
     if (!$('#liMap')) return;
     $('#liMap').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(c.q) + '&z=14&output=embed';
